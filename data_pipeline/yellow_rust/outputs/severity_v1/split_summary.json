@@ -1,0 +1,98 @@
+{
+  "strategy": "exploratory_exact_content_groups",
+  "group_identity": "SHA-256 of shape, canonical dtype and C-order array values",
+  "seed": 42,
+  "candidate_trials": 64,
+  "requested_group_ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "severity_balance_bins": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "severity_bins_are_targets": false,
+  "balance_score": 8.919418373226444,
+  "partitions": {
+    "train": {
+      "samples": 1393,
+      "groups": 1393,
+      "label_min": 0.0,
+      "label_max": 100.0,
+      "label_mean": 49.19597989949749,
+      "label_std": 29.421918975739132,
+      "zero_labels": 13
+    },
+    "validation": {
+      "samples": 298,
+      "groups": 298,
+      "label_min": 0.0,
+      "label_max": 100.0,
+      "label_mean": 49.16778523489933,
+      "label_std": 28.80562088245408,
+      "zero_labels": 2
+    },
+    "internal_test": {
+      "samples": 299,
+      "groups": 299,
+      "label_min": 0.0,
+      "label_max": 100.0,
+      "label_mean": 49.642140468227424,
+      "label_std": 29.46449078962632,
+      "zero_labels": 1
+    },
+    "competition_test": {
+      "samples": 500,
+      "groups": 500,
+      "label_min": null,
+      "label_max": null,
+      "label_mean": null,
+      "label_std": null,
+      "zero_labels": 0
+    }
+  },
+  "intersections": {
+    "train__validation": {
+      "sample_ids": 0,
+      "exact_content_groups": 0
+    },
+    "train__internal_test": {
+      "sample_ids": 0,
+      "exact_content_groups": 0
+    },
+    "train__competition_test": {
+      "sample_ids": 0,
+      "exact_content_groups": 0
+    },
+    "validation__internal_test": {
+      "sample_ids": 0,
+      "exact_content_groups": 0
+    },
+    "validation__competition_test": {
+      "sample_ids": 0,
+      "exact_content_groups": 0
+    },
+    "internal_test__competition_test": {
+      "sample_ids": 0,
+      "exact_content_groups": 0
+    }
+  },
+  "spatial_independence_verified": false,
+  "temporal_independence_verified": false,
+  "limitations": [
+    "Content hashes are engineering proxies, not plot identities.",
+    "Singleton content groups reduce this to an exploratory sample split.",
+    "Near-duplicate screening does not establish spatial independence.",
+    "Public acquisition dates are not per-sample temporal metadata."
+  ]
+}

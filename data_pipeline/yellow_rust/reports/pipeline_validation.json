@@ -1,0 +1,81 @@
+{
+  "source": {
+    "name": "beyond-visible-spectrum-ai-for-agriculture-2025.zip",
+    "sha256": "442067e1050d56a23ee5eb7e1682d6cb40052c1bc75e628c744671e8fbaa0d87"
+  },
+  "audit_consistency_checks": {
+    "source_sha256_matches_full_audit": true,
+    "archive_member_paths_unique": true,
+    "sample_ids_unique": true,
+    "every_array_reported_once": true,
+    "sample_ids_match_member_names": true,
+    "original_labels_preserved": true,
+    "all_manifest_ids_present": true,
+    "unlabeled_ids_remain_unlabeled": true,
+    "official_ids_disjoint": true,
+    "reported_counts_match": true,
+    "readable_array_shapes_complete": true,
+    "readable_payload_sizes_match": true,
+    "band_rows_complete_and_unique": true,
+    "band_pixel_counts_match": true,
+    "invalid_measurement_counts_match": true,
+    "label_statistics_match_original_csv": true,
+    "no_unreported_preprocessing": true
+  },
+  "audit_consistent": true,
+  "real_data_checks": {
+    "array_loading": {
+      "status": "failed",
+      "readable": 2721,
+      "unreadable": 1,
+      "error_ids": [
+        "sample2451.npy"
+      ],
+      "evidence": "Full array reads in the source-matched audit."
+    },
+    "readable_array_finiteness": {
+      "status": "passed",
+      "nan_count": 0,
+      "inf_count": 0,
+      "scope": "Readable original arrays, not processed data."
+    },
+    "channel_count_consistency": {
+      "status": "passed",
+      "observed_counts": {
+        "125": 2722
+      }
+    },
+    "regression_labels": {
+      "status": "passed",
+      "issues": [],
+      "zero_labels_preserved": 19
+    },
+    "all_zero_arrays": {
+      "status": "requires_review",
+      "count": 231
+    },
+    "duplicate_content_across_official_lists": {
+      "status": "failed",
+      "group_count": 2
+    }
+  },
+  "not_run": {
+    "verified_group_overlap": "No verified grouping metadata.",
+    "train_validation_test_counts": "No valid group split exists.",
+    "normalized_output_finiteness": "No fitted normalization or output.",
+    "pca_output_validation": "No justified training-only PCA exists.",
+    "temporal_matching": "No per-sample dates or longitudinal plot IDs."
+  },
+  "split_status": {
+    "status": "blocked",
+    "splits_created": false,
+    "reason": "No verified sample-to-plot or parent-scene mapping.",
+    "group_overlap_check": "not_run",
+    "train_validation_test_counts": null,
+    "spatial_independence_verified": false,
+    "temporal_independence_verified": false
+  },
+  "preprocessing_applied": false,
+  "model_ready": false,
+  "member_1_fully_complete": false
+}

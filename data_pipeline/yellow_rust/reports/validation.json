@@ -1,0 +1,35 @@
+{
+  "unit_tests": {
+    "command": "python -B -m unittest discover -s data_pipeline/yellow_rust/tests -v",
+    "tests_run": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "successful": true,
+    "fixtures": "Synthetic edge cases only, not evidence of actual dataset quality."
+  },
+  "project_preservation": {
+    "preexisting_files_checked": 42,
+    "changed_or_missing_original_files": [],
+    "new_files_outside_approved_folder": []
+  },
+  "actual_dataset_audit": {
+    "report": "reports/inspection/inspection.json",
+    "exit_code": 2,
+    "exit_code_meaning": "Audit completed and reports saved; one array has a truncated payload.",
+    "all_original_members_reported_once": true,
+    "all_original_label_values_preserved": true,
+    "unlabeled_samples_remain_unlabeled": true,
+    "official_sample_ids_disjoint": true,
+    "reported_readability_counts_match": true,
+    "zero_array_count_matches": true,
+    "all_125_band_counts_match_readable_pixels": true,
+    "nonfinite_counts_match": true,
+    "duplicate_groups_are_exactly_blank_arrays": true,
+    "all_narrow_arrays_are_blank": true,
+    "source_hashes_match": true,
+    "model_ready_is_false": true,
+    "spatial_and_temporal_leakage_verification": "Unavailable: no plot, parent-scene, coordinate or observation-date metadata.",
+    "processed_outputs": "None; preprocessing and splitting remain blocked."
+  }
+}
