@@ -1,0 +1,57 @@
+TERRASPECTRA SPATIAL SPLIT REPORT
+=============================================
+
+TRAIN
+Samples: 157923
+Percentage: 70.94%
+Class 1: 26991
+Class 2: 14094
+Class 3: 5752
+Class 4: 2396
+Class 5: 609
+Class 6: 4322
+Class 7: 3166
+Class 8: 12485
+Class 9: 6482
+Class 10: 6227
+Class 11: 11685
+Class 12: 2175
+Class 13: 6158
+Class 14: 8568
+Class 15: 1064
+Class 16: 45749
+
+VALIDATION
+Samples: 34210
+Percentage: 15.37%
+Class 1: 6553
+Class 2: 2714
+Class 3: 3474
+Class 4: 2088
+Class 5: 484
+Class 8: 2523
+Class 9: 738
+Class 10: 1473
+Class 11: 2657
+Class 12: 1031
+Class 13: 732
+Class 14: 1003
+Class 16: 8740
+
+TEST
+Samples: 30495
+Percentage: 13.70%
+Class 1: 5704
+Class 2: 3482
+Class 7: 2734
+Class 8: 1130
+Class 9: 1731
+Class 10: 948
+Class 11: 457
+Class 13: 1440
+Class 14: 924
+Class 15: 61
+Class 16: 11884
+
+=============================================
+Split masks saved successfully.
