@@ -1,0 +1,8 @@
+{
+    "model_name": "hybrid",
+    "in_bands": 30,
+    "patch_size": 11,
+    "num_classes": 16,
+    "framework": "PyTorch 2.11.0+cpu",
+    "checkpoint": "best_model.pth"
+}
