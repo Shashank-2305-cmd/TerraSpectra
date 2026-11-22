@@ -1,5 +1,6 @@
 ﻿
 import io
+import json
 import zipfile
 from pathlib import Path
 
@@ -16,6 +17,27 @@ class YellowRustDataset(Dataset):
 
         self.archive_path = str(archive_path)
         self.split = split
+
+        root = Path(__file__).resolve().parents[2]
+        manifest_path = (
+            root / "ml_model" / "evaluation"
+            / "yellow_rust_quality_manifest.json"
+        )
+
+        if not manifest_path.exists():
+            raise FileNotFoundError(
+                f"Quality manifest not found: {manifest_path}"
+            )
+
+        with open(manifest_path, "r", encoding="utf-8") as file:
+            manifest = json.load(file)
+
+        self.quality = {
+            item["id"]: item
+            for item in manifest["samples"]
+            if item["split"] == split
+        }
+
         self.csv_name = f"{split}.csv"
 
         with zipfile.ZipFile(self.archive_path) as archive:
@@ -27,18 +49,37 @@ class YellowRustDataset(Dataset):
             }
 
         self.excluded_samples = []
+        self.unusable_samples = []
 
         if split == "train":
-            bad_sample = "sample2451.npy"
-            self.excluded_samples = (
-                [bad_sample]
-                if bad_sample in self.samples["id"].values
-                else []
-            )
+            valid_ids = []
+
+            for sample_id in self.samples["id"]:
+                quality = self.quality[sample_id]
+
+                if (
+                    quality["all_zero"] is True
+                    or quality["error"] is not None
+                    or quality["shape"] != [128, 128, 125]
+                ):
+                    self.excluded_samples.append(sample_id)
+                else:
+                    valid_ids.append(sample_id)
 
             self.samples = self.samples[
-                ~self.samples["id"].isin(self.excluded_samples)
+                self.samples["id"].isin(valid_ids)
             ].reset_index(drop=True)
+
+        else:
+            self.unusable_samples = [
+                sample_id
+                for sample_id in self.samples["id"]
+                if (
+                    self.quality[sample_id]["all_zero"] is True
+                    or self.quality[sample_id]["error"] is not None
+                    or self.quality[sample_id]["shape"] != [128, 128, 125]
+                )
+            ]
 
         missing = [
             name for name in self.samples["id"]
@@ -63,10 +104,13 @@ class YellowRustDataset(Dataset):
 
         row = self.samples.iloc[index]
         sample_id = row["id"]
-        filename = self.sample_files[sample_id]
 
+        if sample_id in self.unusable_samples:
+            return None
+
+        filename = self.sample_files[sample_id]
         raw = self.archive.read(filename)
-        array = np.load(io.BytesIO(raw))
+        array = np.load(io.BytesIO(raw), allow_pickle=False)
 
         if array.shape != (128, 128, 125):
             raise ValueError(
@@ -98,9 +142,11 @@ class YellowRustDataset(Dataset):
 
     def print_quality_summary(self):
         print("\nDataset quality summary")
-        print("Completely zero-valued samples:", len(self.zero_samples))
-        print("Partially zero-valued samples:", len(self.partial_zero_samples))
-        print("Excluded unreadable samples:", self.excluded_samples)
+        print("Split:", self.split)
+        print("Usable samples:", len(self.samples))
+        print("Excluded training samples:", len(self.excluded_samples))
+        print("Unusable test samples:", len(self.unusable_samples))
+        print("Partially zero samples encountered:", len(self.partial_zero_samples))
 
     def close(self):
         if self.archive is not None:
