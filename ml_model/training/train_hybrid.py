@@ -115,6 +115,7 @@ def main():
                     artifact_dir / "hybrid_yellow_rust.pth"
                 )
                 print("Best model checkpoint saved.")
+        dataset.print_quality_summary()
 
     finally:
         dataset.close()
