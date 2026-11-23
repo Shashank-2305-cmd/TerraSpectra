@@ -10,10 +10,10 @@ venv/
 .ipynb_checkpoints/
 
 # Large datasets
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
+# data/raw/*
+# data/processed/*
+# !data/raw/.gitkeep
+# !data/processed/.gitkeep
 
 # Model files
 artifacts/*
@@ -32,3 +32,10 @@ dist/
 
 # Logs
 *.log
+
+# Backend local files
+backend/venv/
+backend/.venv/
+backend/.env
+backend/uploads/
+backend/metadata.db
