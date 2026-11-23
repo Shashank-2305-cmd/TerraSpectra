@@ -8,7 +8,18 @@ from ml_model.models.hybrid_model import HybridModel
 from ml_model.training.yellow_rust_dataset import YellowRustDataset
 
 
-def load_model(checkpoint_path):
+def get_default_checkpoint():
+    root = Path(__file__).resolve().parents[2]
+    return (
+        root / "ml_model" / "artifacts" / "yellow_rust"
+        / "hybrid_yellow_rust_full.pth"
+    )
+
+
+def load_model(checkpoint_path=None):
+    if checkpoint_path is None:
+        checkpoint_path = get_default_checkpoint()
+
     model = HybridModel()
 
     checkpoint = torch.load(
@@ -23,17 +34,9 @@ def load_model(checkpoint_path):
     return model
 
 
-def predict_severity(sample, checkpoint_path=None):
-    root = Path(__file__).resolve().parents[2]
-
-    if checkpoint_path is None:
-        checkpoint_path = (
-            root / "ml_model" / "artifacts" / "yellow_rust"
-            / "hybrid_yellow_rust.pth"
-        )
-
+def predict_severity(sample, checkpoint_path=None, model=None):
     if isinstance(sample, (str, Path)):
-        array = np.load(sample)
+        array = np.load(sample, allow_pickle=False)
     else:
         array = np.asarray(sample)
 
@@ -53,7 +56,10 @@ def predict_severity(sample, checkpoint_path=None):
 
     tensor = torch.from_numpy(array).unsqueeze(0).unsqueeze(0)
 
-    model = load_model(checkpoint_path)
+    if model is None:
+        model = load_model(checkpoint_path)
+
+    model.eval()
 
     with torch.no_grad():
         prediction = model(tensor).item()
@@ -61,44 +67,41 @@ def predict_severity(sample, checkpoint_path=None):
     prediction = float(np.clip(prediction, 0, 100))
 
     return {
+        "status": "success",
         "predicted_severity": round(prediction, 2),
-        "severity_range": "0-100"
+        "severity_range": "0-100",
+        "uncertainty": None
     }
 
 
 def predict_test_dataset(
     archive_path,
     checkpoint_path=None,
-    max_samples=None
+    max_samples=None,
+    model=None
 ):
-    root = Path(__file__).resolve().parents[2]
-
-    if checkpoint_path is None:
-        checkpoint_path = (
-            root / "ml_model" / "artifacts" / "yellow_rust"
-            / "hybrid_yellow_rust_cleaned.pth"
-        )
-
-    model = load_model(checkpoint_path)
-
     dataset = YellowRustDataset(
         archive_path=archive_path,
         split="test"
     )
 
-    results = []
-
-    sample_limit = (
-        len(dataset)
-        if max_samples is None
-        else min(max_samples, len(dataset))
-    )
-
-    if sample_limit < 0:
-        dataset.close()
-        raise ValueError("max_samples cannot be negative")
-
     try:
+        if max_samples is not None and max_samples < 0:
+            raise ValueError("max_samples cannot be negative")
+
+        if model is None:
+            model = load_model(checkpoint_path)
+
+        model.eval()
+
+        results = []
+
+        sample_limit = (
+            len(dataset)
+            if max_samples is None
+            else min(max_samples, len(dataset))
+        )
+
         for index in range(sample_limit):
             sample_id = dataset.samples.iloc[index]["id"]
             quality = dataset.quality[sample_id]
@@ -108,7 +111,8 @@ def predict_test_dataset(
                     "sample_id": sample_id,
                     "status": "unusable",
                     "reason": "All-zero sample",
-                    "predicted_severity": None
+                    "predicted_severity": None,
+                    "uncertainty": None
                 })
                 continue
 
@@ -117,7 +121,8 @@ def predict_test_dataset(
                     "sample_id": sample_id,
                     "status": "unusable",
                     "reason": quality["error"],
-                    "predicted_severity": None
+                    "predicted_severity": None,
+                    "uncertainty": None
                 })
                 continue
 
@@ -126,7 +131,8 @@ def predict_test_dataset(
                     "sample_id": sample_id,
                     "status": "unusable",
                     "reason": "Unexpected sample shape",
-                    "predicted_severity": None
+                    "predicted_severity": None,
+                    "uncertainty": None
                 })
                 continue
 
@@ -140,9 +146,10 @@ def predict_test_dataset(
 
                 results.append({
                     "sample_id": returned_id,
-                    "status": "predicted",
+                    "status": "success",
                     "reason": None,
-                    "predicted_severity": round(prediction, 2)
+                    "predicted_severity": round(prediction, 2),
+                    "uncertainty": None
                 })
 
             except Exception as error:
@@ -150,14 +157,15 @@ def predict_test_dataset(
                     "sample_id": sample_id,
                     "status": "unusable",
                     "reason": str(error),
-                    "predicted_severity": None
+                    "predicted_severity": None,
+                    "uncertainty": None
                 })
 
     finally:
         dataset.close()
 
     predicted_count = sum(
-        item["status"] == "predicted"
+        item["status"] == "success"
         for item in results
     )
 
