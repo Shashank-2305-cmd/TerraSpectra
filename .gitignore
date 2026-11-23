@@ -32,3 +32,10 @@ dist/
 
 # Logs
 *.log
+
+# Backend local files
+backend/venv/
+backend/.venv/
+backend/.env
+backend/uploads/
+backend/metadata.db
