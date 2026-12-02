@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #060d17;
+    color: #e2e8f0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #08111e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e354f;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2b4b6e;
+  }
+}
+
+.terra-card {
+  @apply rounded-2xl border border-[#1d344e]/80 bg-gradient-to-br from-[#0f1e30]/95 to-[#0a1523]/95 shadow-lg shadow-black/30 backdrop-blur-sm;
+}
+
+.terra-pill {
+  @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium;
+}
+
+.mapboxgl-canvas {
+  outline: none;
+}
+
+.mapboxgl-ctrl-attrib {
+  background: rgba(6, 13, 23, 0.72) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+}
+
+.mapboxgl-ctrl-attrib a {
+  color: #38bdf8 !important;
+}
