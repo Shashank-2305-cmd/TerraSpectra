@@ -279,6 +279,3 @@ This inference test used the earlier smoke-test checkpoint, not the two newer cl
 
 
 All reported training metrics are preliminary and should not be presented as final model performance.
-
-
-
