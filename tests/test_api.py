@@ -117,3 +117,23 @@ def test_upload_size_limit(client, monkeypatch):
     )
 
     assert response.status_code == 413
+def test_oversized_upload_leaves_no_partial_file(client, monkeypatch):
+    monkeypatch.setattr(
+        upload_route.settings,
+        "max_upload_size_mb",
+        0,
+    )
+
+    response = client.post(
+        "/api/v1/upload",
+        files={
+            "file": (
+                "large.tiff",
+                b"test data",
+                "image/tiff",
+            )
+        },
+    )
+
+    assert response.status_code == 413
+    assert list(upload_route.UPLOAD_DIR.iterdir()) == []

@@ -1,0 +1,21 @@
+{
+    "dataset": "Yellow Rust severity prediction",
+    "checkpoint": "hybrid_yellow_rust_full.pth",
+    "validation_samples": 398,
+    "baseline_training_mean": 49.25,
+    "hybrid_model": {
+        "mae": 23.70943911950193,
+        "rmse": 27.772767085652724,
+        "r2": -0.006423587464364777
+    },
+    "mean_baseline": {
+        "mae": 23.71608040201005,
+        "rmse": 27.68402905691512,
+        "r2": -2.5226236091135945e-06
+    },
+    "comparison_with_baseline": {
+        "mae_better": true,
+        "rmse_better": false,
+        "r2_better": false
+    }
+}
