@@ -1,52 +1,52 @@
-
 # TerraSpectra – Team Responsibilities
 
 ## Team Structure
 
-The project is divided among four members.
-Each member is responsible for one major development module.
+The project is divided among four members. Each member is responsible for one major development module.
 
 ---
 
-# Member 1 – Geospatial Data Pipeline Engineer
+# Member 1 – Hyperspectral Data Pipeline Engineer
 
 ### Assigned Folder
-data_pipeline/
+`data_pipeline/`
 
 ### Technologies
 - Python
-- Rasterio
-- GDAL
 - NumPy
 - Pandas
 - Scikit-learn
+- Hyperspectral Image Processing
+
+### Dataset
+Beyond Visible Spectrum AI for Agriculture 2025
 
 ### Tasks
 
-1. Research suitable hyperspectral datasets.
-2. Understand HDF5 and GeoTIFF formats.
-3. Develop hyperspectral data ingestion scripts.
-4. Load and inspect hyperspectral image cubes.
-5. Perform spectral data normalization.
-6. Handle missing and noisy spectral bands.
-7. Implement PCA dimensionality reduction.
-8. Prepare training-ready datasets.
-9. Document the preprocessing workflow.
-10. Provide processed datasets to Member 2.
+1. Study the selected hyperspectral agricultural dataset.
+2. Understand the dataset structure, sample IDs and severity labels.
+3. Inspect hyperspectral samples stored as NumPy (`.npy`) arrays.
+4. Analyse sample dimensions, spectral bands and data types.
+5. Validate sample integrity and identify corrupted or unreadable files.
+6. Detect all-zero, partially zero and unexpected-shape samples.
+7. Analyse missing or invalid spectral information.
+8. Develop suitable preprocessing and normalization procedures.
+9. Prepare and document the processed dataset for model development.
+10. Coordinate with Member 2 to ensure compatibility with the hybrid deep learning model.
 
 ### Deliverables
-- Data ingestion module.
+- Dataset inspection scripts.
+- Data validation and quality-checking module.
 - Preprocessing scripts.
-- PCA implementation.
-- Processed sample dataset.
-- Data documentation.
+- Processed hyperspectral samples.
+- Dataset documentation and quality reports.
 
 ---
 
 # Member 2 – AI/ML Engineer
 
 ### Assigned Folder
-ml_model/
+`ml_model/`
 
 ### Technologies
 - Python
@@ -56,34 +56,42 @@ ml_model/
 - 3D-CNN
 - Vision Transformer
 
+### Dataset
+Beyond Visible Spectrum AI for Agriculture 2025
+
+### Prediction Task
+Yellow Rust severity regression (0–100).
+
 ### Tasks
 
-1. Study hyperspectral crop disease classification.
-2. Receive processed data from Member 1.
-3. Prepare training and testing datasets.
+1. Study hyperspectral Yellow Rust severity prediction.
+2. Coordinate with Member 1 to obtain compatible hyperspectral data.
+3. Prepare training, validation and testing datasets.
 4. Develop the 3D-CNN architecture.
-5. Train the model for healthy and stressed crop classification.
-6. Integrate Vision Transformer architecture.
-7. Develop the hybrid 3D-CNN + ViT model.
-8. Evaluate model performance.
-9. Generate classification reports.
-10. Save trained model artifacts.
-11. Provide model inference functions to Member 3.
+5. Implement the Vision Transformer architecture.
+6. Develop the hybrid 3D-CNN + ViT model.
+7. Train the hybrid model to predict continuous Yellow Rust severity scores.
+8. Evaluate model performance using MAE, RMSE and R².
+9. Analyse prediction errors and model limitations.
+10. Save trained model checkpoints and evaluation reports.
+11. Develop reusable inference functions.
+12. Provide model artifacts and inference functionality to Member 3.
 
 ### Deliverables
 - 3D-CNN model.
 - Vision Transformer implementation.
-- Hybrid model.
+- Hybrid deep learning model.
 - Training scripts.
 - Evaluation reports.
-- Saved model artifacts.
+- Saved model checkpoints.
+- Reusable inference functions.
 
 ---
 
 # Member 3 – Backend API Engineer
 
 ### Assigned Folder
-backend/
+`backend/`
 
 ### Technologies
 - Python
@@ -102,8 +110,8 @@ backend/
 5. Develop hyperspectral image upload APIs.
 6. Integrate Member 1's preprocessing pipeline.
 7. Integrate Member 2's trained AI model.
-8. Implement large image tiling.
-9. Develop disease prediction endpoints.
+8. Implement large image tiling where required.
+9. Develop disease severity prediction endpoints.
 10. Generate geospatial prediction responses.
 11. Implement input validation and error handling.
 12. Test APIs using Swagger.
@@ -125,7 +133,7 @@ backend/
 # Member 4 – Frontend & GIS Dashboard Engineer
 
 ### Assigned Folder
-frontend/
+`frontend/`
 
 ### Technologies
 - React
@@ -142,7 +150,7 @@ frontend/
 4. Integrate Deck.gl.
 5. Display farm geographical boundaries.
 6. Develop image upload interface.
-7. Render disease prediction heatmaps.
+7. Render disease severity visualizations.
 8. Highlight affected crop regions.
 9. Develop crop analytics panels.
 10. Display total acreage at risk.
@@ -154,7 +162,7 @@ frontend/
 - React frontend.
 - GIS dashboard.
 - Interactive geographical maps.
-- Disease heatmap visualization.
+- Disease severity visualization.
 - Analytics panels.
 - Backend integration.
 
@@ -163,19 +171,19 @@ frontend/
 ## Collaboration and Integration
 
 ### Member 1 → Member 2
-Provides processed hyperspectral datasets.
+Provides validated and preprocessed hyperspectral samples and dataset documentation.
 
 ### Member 1 → Member 3
-Provides reusable preprocessing functionality.
+Provides reusable data preprocessing functionality.
 
 ### Member 2 → Member 3
-Provides trained models and inference functions.
+Provides trained model checkpoints and inference functions.
 
 ### Member 3 → Member 4
 Provides documented REST APIs and JSON responses.
 
 ### Member 4 → Entire Team
-Provides the integrated dashboard.
+Provides the integrated GIS dashboard.
 
 ---
 
@@ -183,10 +191,10 @@ Provides the integrated dashboard.
 
 | Member | Branch |
 |--------|--------|
-| Member 1 | feature/data-pipeline |
-| Member 2 | feature/hybrid-ml-model |
-| Member 3 | feature/backend-api |
-| Member 4 | feature/gis-dashboard |
+| Member 1 | `feature/data-pipeline` |
+| Member 2 | `feature/hybrid-ml-model` |
+| Member 3 | `feature/backend-api` |
+| Member 4 | `feature/gis-dashboard` |
 
 ## Git Collaboration Rules
 
@@ -198,9 +206,10 @@ Provides the integrated dashboard.
 6. Create Pull Requests for integration.
 7. Review and test code before merging.
 
+---
+
 ## Final Goal
 
-Build a complete hyperspectral crop disease
-forecasting platform integrating geospatial data
-engineering, deep learning, backend APIs and
-interactive GIS visualization.
+Build an AI-powered agricultural intelligence platform for Yellow Rust severity prediction using hyperspectral data, deep learning, backend APIs and interactive GIS visualization.
+
+Development Note:The current hybrid ML model is experimental. Its prediction performance requires further improvement before production deployment.

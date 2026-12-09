@@ -1,44 +1,42 @@
-
 # TerraSpectra – Project Overview
 
 ## 1. Introduction
 
-TerraSpectra is an advanced AI-powered agricultural
-intelligence platform designed for early crop disease
-detection and forecasting using hyperspectral satellite
-imagery.
+TerraSpectra is an AI-powered agricultural intelligence platform that uses hyperspectral imaging and deep learning to analyse crop conditions and predict disease severity.
 
-The system uses advanced deep learning techniques to
-analyse hundreds of spectral bands and identify subtle
-chemical changes in crops before visible disease symptoms
-appear.
+The project focuses on Yellow Rust severity prediction using hyperspectral data and a hybrid deep learning architecture combining a 3D Convolutional Neural Network (3D-CNN) and Vision Transformer (ViT).
 
 ## 2. Problem Statement
 
-Traditional crop monitoring systems primarily depend
-on RGB and basic infrared images.
+Crop diseases such as Yellow Rust can affect agricultural productivity and crop health. Identifying and estimating disease severity from hyperspectral information can support more informed crop monitoring.
 
-These systems often detect crop diseases only after
-visible symptoms such as yellowing, browning and leaf
-damage appear.
-
-TerraSpectra aims to overcome this limitation by using
-hyperspectral imaging and advanced deep learning models
-to identify early crop stress and disease indicators.
+TerraSpectra aims to use spatial and spectral information from hyperspectral images to estimate Yellow Rust severity through deep learning.
 
 ## 3. Project Objectives
 
-1. Process hyperspectral satellite image data.
-2. Normalize and preprocess spectral information.
-3. Apply PCA for dimensionality reduction.
-4. Develop a hybrid 3D-CNN and Vision Transformer model.
-5. Classify healthy and chemically stressed crop regions.
-6. Develop a FastAPI-based inference backend.
-7. Process large satellite images using image tiling.
-8. Visualize disease-risk predictions on geographical maps.
-9. Display crop health analytics and historical progression.
+1. Work with hyperspectral agricultural image data.
+2. Inspect, validate and preprocess spectral information.
+3. Prepare training, validation and testing datasets.
+4. Develop a 3D-CNN architecture for feature extraction.
+5. Implement a Vision Transformer for spatial-spectral feature learning.
+6. Integrate both architectures into a hybrid deep learning model.
+7. Train and evaluate the model for Yellow Rust severity prediction.
+8. Develop a reusable inference function for backend integration.
+9. Support future integration with geospatial processing and visualization.
 
-## 4. Proposed System
+## 4. Dataset and Prediction Objective
+
+**Dataset:** Beyond Visible Spectrum AI for Agriculture 2025.
+
+**Disease focus:** Yellow Rust.
+
+**Prediction task:** Regression.
+
+The model predicts a continuous severity score ranging from 0 to 100 rather than assigning samples to healthy or stressed classes.
+
+The dataset contains hyperspectral samples represented as NumPy arrays, with corresponding severity labels in the training data.
+
+## 5. Proposed System
 
 The TerraSpectra system consists of four major modules.
 
@@ -49,14 +47,15 @@ Technologies:
 - Rasterio
 - GDAL
 - NumPy
-- PCA
+- Pandas
+- Scikit-learn
 
 Responsibilities:
 - Hyperspectral data ingestion.
-- HDF5 and GeoTIFF processing.
-- Spectral data normalization.
-- Dimensionality reduction.
-- Dataset preparation.
+- Image validation and inspection.
+- Spectral data preprocessing.
+- Handling missing or invalid samples.
+- Preparing model-compatible data.
 
 ### Module 2: Hybrid Deep Learning Model
 
@@ -67,11 +66,14 @@ Technologies:
 - Vision Transformer
 
 Responsibilities:
-- Model architecture development.
-- Spatial and spectral feature extraction.
-- Healthy vs chemically stressed classification.
+- Dataset preparation.
+- 3D-CNN architecture development.
+- Vision Transformer implementation.
+- Hybrid model development.
+- Yellow Rust severity regression.
 - Model training and evaluation.
 - Model artifact generation.
+- Reusable inference functions.
 
 ### Module 3: Backend API
 
@@ -83,7 +85,8 @@ Technologies:
 Responsibilities:
 - REST API development.
 - Hyperspectral image upload.
-- Model integration.
+- Preprocessing integration.
+- ML model integration.
 - Image tiling and inference.
 - Prediction result generation.
 - Geospatial JSON responses.
@@ -99,51 +102,53 @@ Technologies:
 Responsibilities:
 - Dashboard development.
 - Geographical farm visualization.
-- Disease heatmap rendering.
+- Hyperspectral image visualization.
+- Disease severity visualization.
 - Crop risk analytics.
-- Historical health visualization.
 - Backend API integration.
 
-## 5. System Workflow
+## 6. System Workflow
 
-1. Hyperspectral satellite data is collected.
-2. The geospatial pipeline processes the image data.
-3. PCA reduces the spectral dimensionality.
-4. The hybrid AI model analyses spatial and spectral features.
-5. The backend processes the model predictions.
-6. Predictions are converted into geospatial results.
-7. The frontend displays crop health and disease-risk maps.
+1. Hyperspectral agricultural data is obtained.
+2. Data is inspected and prepared for model training.
+3. Invalid and unusable samples are identified and handled.
+4. The hybrid 3D-CNN and Vision Transformer model learns spatial and spectral features.
+5. The model predicts Yellow Rust severity scores.
+6. The backend integrates the inference function and processes prediction results.
+7. Geospatial information is associated with predictions where available.
+8. The frontend visualizes the resulting agricultural information.
 
-## 6. Expected Output
+## 7. Expected Output
 
-- Hyperspectral data processing pipeline.
-- Trained 3D-CNN and Vision Transformer model.
-- Crop health classification results.
-- Disease-risk prediction maps.
-- FastAPI backend.
-- Interactive GIS dashboard.
-- Crop health analytics.
+- Hyperspectral data preparation workflow.
+- 3D-CNN implementation.
+- Vision Transformer implementation.
+- Hybrid deep learning model.
+- Yellow Rust severity prediction.
+- Training and evaluation reports.
+- Saved model checkpoints.
+- Reusable inference functions.
+- FastAPI backend integration.
+- GIS dashboard integration.
 
-## 7. Technology Stack
+**Development note:** The current model is an experimental implementation. Its evaluation indicates that prediction performance needs further improvement before it can be considered production-ready.
+
+## 8. Technology Stack
 
 | Component | Technology |
 |-----------|------------|
 | Programming | Python |
 | Deep Learning | PyTorch |
-| Computer Vision | 3D-CNN, ViT |
-| Geospatial | Rasterio, GDAL |
-| Dimensionality Reduction | PCA |
+| Computer Vision | 3D-CNN, Vision Transformer |
+| Data Processing | NumPy, Pandas |
+| Machine Learning | Scikit-learn |
 | Backend | FastAPI |
 | Frontend | React |
 | GIS Visualization | Deck.gl, Mapbox |
 
-## 8. Project Domain
+## 9. Project Domain
 
-Precision Agriculture and Advanced Computer Vision.
-
-## 9. Development Duration
-
-Planned development: 4 weeks.
+Precision Agriculture, Hyperspectral Imaging and Deep Learning.
 
 ## 10. Organization
 
