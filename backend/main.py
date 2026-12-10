@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from config import settings
 from routes.upload import router as upload_router
 from routes.files import router as files_router
@@ -9,6 +10,14 @@ app = FastAPI(
     description="Hyperspectral Crop Disease Forecasting API",
     version=settings.app_version,
     debug=settings.debug,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
+    allow_credentials=False,
 )
 app.include_router(
     upload_router,
