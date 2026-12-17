@@ -39,3 +39,5 @@ backend/.venv/
 backend/.env
 backend/uploads/
 backend/metadata.db
+data/raw/yellow_rust/
+test_yellow_rust.py

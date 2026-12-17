@@ -11,6 +11,7 @@ sys.path.insert(0, str(BACKEND_DIR))
 
 import main
 from routes import upload as upload_route
+from routes import predictions as prediction_route
 from services import file_registry
 
 
@@ -137,3 +138,51 @@ def test_oversized_upload_leaves_no_partial_file(client, monkeypatch):
 
     assert response.status_code == 413
     assert list(upload_route.UPLOAD_DIR.iterdir()) == []
+
+from routes import predictions as prediction_route
+
+
+def test_prediction_nonexistent_file_returns_404(client):
+    response = client.post(
+        "/api/v1/predict/nonexistent-file-id"
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Uploaded file not found."
+
+
+def test_prediction_returns_503_when_checkpoint_missing(
+    client, tmp_path, monkeypatch
+):
+    monkeypatch.setattr(
+        prediction_route,
+        "UPLOAD_DIR",
+        upload_route.UPLOAD_DIR,
+    )
+    monkeypatch.setattr(
+        prediction_route,
+        "CHECKPOINT_PATH",
+        tmp_path / "missing_model.pth",
+    )
+
+    upload_response = client.post(
+        "/api/v1/upload",
+        files={
+            "file": (
+                "sample.tiff",
+                b"test hyperspectral image",
+                "image/tiff",
+            )
+        },
+    )
+
+    assert upload_response.status_code == 201
+    file_id = upload_response.json()["file_id"]
+
+    response = client.post(
+        f"/api/v1/predict/{file_id}"
+    )
+
+    assert response.status_code == 503
+    assert response.json()["detail"]["status"] == "model_unavailable"
+
