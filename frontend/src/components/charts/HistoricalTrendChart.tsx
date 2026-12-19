@@ -31,8 +31,8 @@ export const HistoricalTrendChart: React.FC<HistoricalTrendChartProps> = ({
   return (
     <div className="terra-card flex flex-col p-4">
       <div className="mb-3">
-        <h3 className="text-sm font-bold text-white">{title}</h3>
-        <p className="text-xs text-slate-400">{subtitle}</p>
+        <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+        <p className="text-xs text-slate-600">{subtitle}</p>
       </div>
 
       <div className="h-72 w-full">
@@ -41,16 +41,16 @@ export const HistoricalTrendChart: React.FC<HistoricalTrendChartProps> = ({
             data={snapshots}
             margin={{ top: 10, right: 18, left: 0, bottom: 8 }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="#1a3048" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
             <XAxis
               dataKey="label"
-              tick={{ fill: '#94a3b8', fontSize: 10 }}
+              tick={{ fill: '#64748b', fontSize: 10 }}
               interval={0}
               angle={-12}
               textAnchor="end"
               height={46}
             />
-            <YAxis domain={[0, 100]} tick={{ fill: '#94a3b8', fontSize: 11 }} />
+            <YAxis domain={[0, 100]} tick={{ fill: '#64748b', fontSize: 11 }} />
             <Tooltip
               contentStyle={{
                 backgroundColor: '#07111e',

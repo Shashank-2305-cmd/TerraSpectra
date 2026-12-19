@@ -76,28 +76,28 @@ export const HistoricalTimeline: React.FC<HistoricalTimelineProps> = ({
       <div className="terra-card p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-white">
+            <h2 className="text-base font-bold text-slate-900">
               Historical Crop Health Progression
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               Scrub or animate across 8 weekly demo snapshots to update KPIs, heatmap intensity, and farm comparison
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 rounded-xl border border-[#1d344e] bg-[#08121f] px-3 py-1.5">
-              <Calendar className="h-3.5 w-3.5 text-cyan-400" />
+            <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5">
+              <Calendar className="h-3.5 w-3.5 text-cyan-700" />
               <select
                 aria-label="Select historical date"
                 value={currentStep}
                 onChange={(e) => setCurrentStep(Number(e.target.value))}
-                className="bg-transparent text-xs font-medium text-white focus:outline-none"
+                className="bg-transparent text-xs font-medium text-slate-900 focus:outline-none"
               >
                 {snapshots.map((s) => (
                   <option
                     key={s.stepIndex}
                     value={s.stepIndex}
-                    className="bg-[#08121f]"
+                    className="bg-white"
                   >
                     {s.date} — {s.label}
                   </option>
@@ -109,7 +109,7 @@ export const HistoricalTimeline: React.FC<HistoricalTimelineProps> = ({
               type="button"
               onClick={prevStep}
               disabled={currentStep === 0}
-              className="rounded-lg border border-[#1d344e] bg-[#08121f] p-2 text-slate-300 hover:border-cyan-500/40 hover:text-white disabled:opacity-40"
+              className="rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:border-cyan-300 hover:text-slate-900 disabled:opacity-40"
               title="Previous Snapshot"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -118,7 +118,7 @@ export const HistoricalTimeline: React.FC<HistoricalTimelineProps> = ({
             <button
               type="button"
               onClick={togglePlay}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
             >
               {isPlaying ? (
                 <>
@@ -137,7 +137,7 @@ export const HistoricalTimeline: React.FC<HistoricalTimelineProps> = ({
               type="button"
               onClick={nextStep}
               disabled={currentStep === snapshots.length - 1}
-              className="rounded-lg border border-[#1d344e] bg-[#08121f] p-2 text-slate-300 hover:border-cyan-500/40 hover:text-white disabled:opacity-40"
+              className="rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:border-cyan-300 hover:text-slate-900 disabled:opacity-40"
               title="Next Snapshot"
             >
               <ChevronRight className="h-4 w-4" />
@@ -147,7 +147,7 @@ export const HistoricalTimeline: React.FC<HistoricalTimelineProps> = ({
               aria-label="Playback speed"
               value={speedMs}
               onChange={(e) => setSpeedMs(Number(e.target.value))}
-              className="rounded-lg border border-[#1d344e] bg-[#08121f] px-2 py-1.5 text-xs text-slate-300 focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs text-slate-700 focus:outline-none"
             >
               <option value={2000}>0.5x</option>
               <option value={1400}>1x</option>
@@ -157,7 +157,7 @@ export const HistoricalTimeline: React.FC<HistoricalTimelineProps> = ({
             <button
               type="button"
               onClick={resetToLatest}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#1d344e] bg-[#08121f] px-2.5 py-1.5 text-xs text-slate-300 hover:text-white"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 hover:text-slate-900"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Latest
@@ -177,7 +177,7 @@ export const HistoricalTimeline: React.FC<HistoricalTimelineProps> = ({
             aria-label="Historical crop health timeline slider"
             className="w-full cursor-pointer accent-emerald-400"
           />
-          <div className="flex justify-between text-[10px] font-mono text-slate-400">
+          <div className="flex justify-between text-[10px] font-mono text-slate-600">
             {snapshots.map((s) => (
               <button
                 key={s.stepIndex}
@@ -197,32 +197,32 @@ export const HistoricalTimeline: React.FC<HistoricalTimelineProps> = ({
 
         {/* Synchronized Snapshot KPI Strip */}
         <div className="grid grid-cols-2 gap-3 pt-1 md:grid-cols-5">
-          <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-            <div className="text-[11px] text-slate-400">Snapshot Date</div>
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="text-[11px] text-slate-600">Snapshot Date</div>
             <div className="mt-1 font-mono text-base font-bold text-cyan-300">
               {activeSnap.date}
             </div>
           </div>
-          <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-            <div className="text-[11px] text-slate-400">Avg Crop Health</div>
-            <div className="mt-1 font-mono text-base font-bold text-emerald-300">
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="text-[11px] text-slate-600">Avg Crop Health</div>
+            <div className="mt-1 font-mono text-base font-bold text-emerald-800">
               {activeSnap.averageHealthIndex} / 100
             </div>
           </div>
-          <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-            <div className="text-[11px] text-slate-400">Healthy Area</div>
-            <div className="mt-1 font-mono text-base font-bold text-emerald-400">
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="text-[11px] text-slate-600">Healthy Area</div>
+            <div className="mt-1 font-mono text-base font-bold text-emerald-700">
               {activeSnap.healthyArea} ac ({activeSnap.healthyPercentage}%)
             </div>
           </div>
-          <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-            <div className="text-[11px] text-slate-400">Stressed Area</div>
-            <div className="mt-1 font-mono text-base font-bold text-amber-300">
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="text-[11px] text-slate-600">Stressed Area</div>
+            <div className="mt-1 font-mono text-base font-bold text-amber-800">
               {activeSnap.stressedArea} ac ({activeSnap.stressedPercentage}%)
             </div>
           </div>
-          <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-            <div className="text-[11px] text-slate-400">Affected Area</div>
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="text-[11px] text-slate-600">Affected Area</div>
             <div className="mt-1 font-mono text-base font-bold text-rose-300">
               {activeSnap.diseasedArea} ac ({activeSnap.diseasedPercentage}%)
             </div>
@@ -239,10 +239,10 @@ export const HistoricalTimeline: React.FC<HistoricalTimelineProps> = ({
 
         <div className="terra-card flex flex-col p-4">
           <div className="mb-3">
-            <h3 className="text-sm font-bold text-white">
+            <h3 className="text-sm font-bold text-slate-900">
               Farm Health vs Disease Risk ({activeSnap.label})
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               Snapshot-synchronized comparison across monitored plots (Demo)
             </p>
           </div>
@@ -301,12 +301,12 @@ export const HistoricalTimeline: React.FC<HistoricalTimelineProps> = ({
 
       {/* Farm Snapshot Table */}
       <div className="terra-card overflow-hidden p-4">
-        <h3 className="mb-3 text-sm font-bold text-white">
+        <h3 className="mb-3 text-sm font-bold text-slate-900">
           Plot Risk Breakdown — {activeSnap.date}
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#1d344e] text-slate-400">
+            <thead className="border-b border-slate-200 text-slate-600">
               <tr>
                 <th className="py-2 pr-4">Farm Plot</th>
                 <th className="py-2 pr-4">Health Index</th>
@@ -315,16 +315,16 @@ export const HistoricalTimeline: React.FC<HistoricalTimelineProps> = ({
                 <th className="py-2">Risk Tier</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#132438]">
+            <tbody className="divide-y divide-slate-200">
               {activeSnap.farmSnapshots.map((fs) => (
-                <tr key={fs.farmId} className="hover:bg-[#0d1c2e]/70">
-                  <td className="py-2.5 pr-4 font-medium text-white">
+                <tr key={fs.farmId} className="hover:bg-slate-50">
+                  <td className="py-2.5 pr-4 font-medium text-slate-900">
                     {fs.farmName}
                   </td>
-                  <td className="py-2.5 pr-4 font-mono text-emerald-300">
+                  <td className="py-2.5 pr-4 font-mono text-emerald-800">
                     {fs.healthIndex}
                   </td>
-                  <td className="py-2.5 pr-4 font-mono text-amber-300">
+                  <td className="py-2.5 pr-4 font-mono text-amber-800">
                     {fs.diseaseProbability}%
                   </td>
                   <td className="py-2.5 pr-4 font-mono text-orange-300">

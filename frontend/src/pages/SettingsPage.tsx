@@ -46,13 +46,13 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <div className="terra-card p-5 space-y-5 lg:col-span-7">
-        <div className="flex items-center gap-2 border-b border-[#1a3048] pb-3">
-          <Server className="h-5 w-5 text-cyan-400" />
+        <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
+          <Server className="h-5 w-5 text-cyan-700" />
           <div>
-            <h2 className="text-base font-bold text-white">
+            <h2 className="text-base font-bold text-slate-900">
               FastAPI Backend Integration
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               Configure API endpoint (`VITE_API_BASE_URL`) and Demo vs Live mode
             </p>
           </div>
@@ -62,7 +62,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           <div>
             <label
               htmlFor="api-base-url"
-              className="block text-xs font-semibold text-slate-300"
+              className="block text-xs font-semibold text-slate-700"
             >
               Backend API Base URL
             </label>
@@ -73,7 +73,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                 value={apiInput}
                 onChange={(e) => setApiInput(e.target.value)}
                 placeholder="http://127.0.0.1:8000"
-                className="flex-1 rounded-xl border border-[#1d344e] bg-[#08121f] px-3 py-2 font-mono text-xs text-white focus:border-emerald-500/60 focus:outline-none"
+                className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 font-mono text-xs text-slate-900 focus:border-emerald-500/60 focus:outline-none"
               />
               <button
                 type="submit"
@@ -87,7 +87,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               </button>
             </div>
             {savedNotice && (
-              <p className="mt-1.5 inline-flex items-center gap-1 text-xs text-emerald-300">
+              <p className="mt-1.5 inline-flex items-center gap-1 text-xs text-emerald-800">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 API base URL updated and health check triggered.
               </p>
@@ -96,24 +96,24 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         </form>
 
         {/* Backend Health Card */}
-        <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-4 space-y-2 text-xs">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2 text-xs">
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-slate-200">
+            <span className="font-semibold text-slate-800">
               FastAPI Health Status (`GET /health`)
             </span>
             <span
               className={`terra-pill ${
                 backendHealth.reachable
-                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                  : 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                  : 'border-amber-200 bg-amber-50 text-amber-800'
               }`}
             >
               {backendHealth.reachable ? 'Reachable' : 'Offline / Unreachable'}
             </span>
           </div>
-          <div className="text-slate-400">
-            Service: <strong className="text-slate-200">{backendHealth.service || 'TerraSpectra API'}</strong> • Version:{' '}
-            <strong className="text-slate-200">{backendHealth.version || 'N/A'}</strong>
+          <div className="text-slate-600">
+            Service: <strong className="text-slate-800">{backendHealth.service || 'TerraSpectra API'}</strong> • Version:{' '}
+            <strong className="text-slate-800">{backendHealth.version || 'N/A'}</strong>
           </div>
           <div className="text-[11px] text-slate-500">
             Confirmed FastAPI endpoints in repository: <code>GET /health</code>,{' '}
@@ -123,12 +123,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 
         {/* Mode Toggles */}
         <div className="space-y-3 pt-1">
-          <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[#1d344e] bg-[#08121f] p-3.5">
+          <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-white p-3.5">
             <div>
-              <div className="text-xs font-bold text-white">
+              <div className="text-xs font-bold text-slate-900">
                 Demo Data Mode
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-600">
                 Uses local mock GeoJSON farms, predictions, and analytics when backend endpoints are pending
               </div>
             </div>
@@ -140,13 +140,13 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             />
           </label>
 
-          <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[#1d344e] bg-[#08121f] p-3.5">
+          <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-white p-3.5">
             <div>
-              <div className="text-xs font-bold text-white">
-                Automatic Telemetry Refresh
+              <div className="text-xs font-bold text-slate-900">
+                Automatic API Refresh
               </div>
-              <div className="text-[11px] text-slate-400">
-                Periodically updates simulated monitoring feed and KPI telemetry
+              <div className="text-[11px] text-slate-600">
+                Periodically checks backend health and requests farm data. It does not create new sensor readings.
               </div>
             </div>
             <input
@@ -157,19 +157,19 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             />
           </label>
 
-          <div className="flex items-center justify-between rounded-xl border border-[#1d344e] bg-[#08121f] p-3.5">
+          <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3.5">
             <div>
-              <div className="text-xs font-bold text-white">
+              <div className="text-xs font-bold text-slate-900">
                 Refresh Interval
               </div>
-              <div className="text-[11px] text-slate-400">
-                Interval between automated dashboard telemetry cycles
+              <div className="text-[11px] text-slate-600">
+                Interval between backend health and farm-data checks
               </div>
             </div>
             <select
               value={refreshIntervalSec}
               onChange={(e) => onChangeRefreshIntervalSec(Number(e.target.value))}
-              className="rounded-lg border border-[#1d344e] bg-[#0f1e30] px-2.5 py-1 text-xs text-white focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-900 focus:outline-none"
             >
               <option value={5}>5 seconds</option>
               <option value={10}>10 seconds</option>
@@ -182,42 +182,42 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 
       {/* Environment & GIS Configuration Summary */}
       <div className="terra-card p-5 space-y-4 lg:col-span-5">
-        <div className="flex items-center gap-2 border-b border-[#1a3048] pb-3">
-          <Settings2 className="h-5 w-5 text-emerald-400" />
+        <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
+          <Settings2 className="h-5 w-5 text-emerald-700" />
           <div>
-            <h3 className="text-sm font-bold text-white">
+            <h3 className="text-sm font-bold text-slate-900">
               Environment & Security Checklist
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               Runtime configuration verified without hardcoded secrets
             </p>
           </div>
         </div>
 
         <div className="space-y-3 text-xs">
-          <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-            <div className="text-slate-400">Mapbox Access Token (`VITE_MAPBOX_TOKEN`)</div>
-            <div className="mt-1 font-semibold text-white">
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="text-slate-600">Mapbox Access Token (`VITE_MAPBOX_TOKEN`)</div>
+            <div className="mt-1 font-semibold text-slate-900">
               {mapboxConfigured
                 ? 'Configured via environment variable'
                 : 'Not set — using built-in open Satellite & Dark GIS basemaps'}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-            <div className="text-slate-400">Active Branch</div>
-            <div className="mt-1 font-mono font-semibold text-emerald-300">
-              feature/gis-dashboard
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="text-slate-600">Active Branch</div>
+            <div className="mt-1 font-mono font-semibold text-emerald-800">
+              feature/pavani-gis-dashboard
             </div>
           </div>
 
-          <div className="rounded-xl border border-emerald-500/25 bg-emerald-950/20 p-3.5">
-            <div className="flex items-center gap-2 font-semibold text-emerald-300">
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
+            <div className="flex items-center gap-2 font-semibold text-emerald-800">
               <ShieldCheck className="h-4 w-4" />
               <span>Data Transparency Policy</span>
             </div>
-            <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
-              All farm coordinates, GeoJSON boundaries, disease probabilities, and model evaluation metrics displayed in Demo Mode are synthetic placeholder datasets and are explicitly labeled as Demo Data.
+            <p className="mt-1 text-[11px] leading-relaxed text-slate-700">
+              Farm coordinates, GeoJSON boundaries, disease probabilities, heatmaps, and model metrics currently shown by this dashboard are synthetic demonstration data. The backend health check and uploaded-file metadata are real API responses. Validated ML inference and live farm monitoring are not yet available.
             </p>
           </div>
         </div>

@@ -66,8 +66,8 @@ export const FarmRiskBarChart: React.FC<FarmRiskBarChartProps> = ({
   return (
     <div className="terra-card flex flex-col p-4">
       <div className="mb-3">
-        <h3 className="text-sm font-bold text-white">{title ?? defaultTitle}</h3>
-        <p className="text-xs text-slate-400">{subtitle ?? defaultSubtitle}</p>
+        <h3 className="text-sm font-bold text-slate-900">{title ?? defaultTitle}</h3>
+        <p className="text-xs text-slate-600">{subtitle ?? defaultSubtitle}</p>
       </div>
 
       <div className="h-72 w-full">
@@ -78,18 +78,18 @@ export const FarmRiskBarChart: React.FC<FarmRiskBarChartProps> = ({
               layout="vertical"
               margin={{ top: 4, right: 20, left: 10, bottom: 4 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#1a3048" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis
                 type="number"
                 domain={[0, 100]}
-                tick={{ fill: '#94a3b8', fontSize: 11 }}
+                tick={{ fill: '#64748b', fontSize: 11 }}
                 unit="%"
               />
               <YAxis
                 dataKey="name"
                 type="category"
                 width={145}
-                tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                tick={{ fill: '#475569', fontSize: 11 }}
               />
               <Tooltip
                 contentStyle={{
@@ -115,16 +115,16 @@ export const FarmRiskBarChart: React.FC<FarmRiskBarChartProps> = ({
               data={chartData}
               margin={{ top: 8, right: 16, left: 0, bottom: 8 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#1a3048" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis
                 dataKey="name"
-                tick={{ fill: '#94a3b8', fontSize: 10 }}
+                tick={{ fill: '#64748b', fontSize: 10 }}
                 interval={0}
                 angle={-12}
                 textAnchor="end"
                 height={48}
               />
-              <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
+              <YAxis tick={{ fill: '#64748b', fontSize: 11 }} />
               <Tooltip
                 contentStyle={{
                   backgroundColor: '#07111e',
@@ -160,16 +160,16 @@ export const FarmRiskBarChart: React.FC<FarmRiskBarChartProps> = ({
               data={chartData}
               margin={{ top: 8, right: 16, left: 0, bottom: 8 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#1a3048" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis
                 dataKey="name"
-                tick={{ fill: '#94a3b8', fontSize: 10 }}
+                tick={{ fill: '#64748b', fontSize: 10 }}
                 interval={0}
                 angle={-12}
                 textAnchor="end"
                 height={48}
               />
-              <YAxis domain={[0, 100]} tick={{ fill: '#94a3b8', fontSize: 11 }} />
+              <YAxis domain={[0, 100]} tick={{ fill: '#64748b', fontSize: 11 }} />
               <Tooltip
                 contentStyle={{
                   backgroundColor: '#07111e',

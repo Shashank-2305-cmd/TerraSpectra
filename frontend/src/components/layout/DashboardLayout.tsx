@@ -50,7 +50,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   ).length;
 
   return (
-    <div className="flex min-h-screen bg-[#060d17] text-slate-100">
+    <div className="flex min-h-screen bg-slate-100 text-slate-800">
       <Sidebar
         activePage={activePage}
         onNavigate={onNavigate}

@@ -15,13 +15,11 @@ import { KPICard } from './KPICard';
 
 interface ExecutiveDashboardProps {
   farms: FarmRecord[];
-  telemetryTick: number;
   dateRange?: string;
 }
 
 export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
   farms,
-  telemetryTick,
   dateRange = '30d',
 }) => {
   const kpis = computeDashboardKPIs(farms);
@@ -39,20 +37,18 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
       ? ((kpis.acreageAtRisk / kpis.totalAnalysedArea) * 100).toFixed(1)
       : '0.0';
 
-  const shift = (telemetryTick % 4) * 0.2;
-
   return (
     <section aria-label="Executive KPI Overview" className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-800">
             Executive Agricultural Telemetry
           </h2>
           <p className="text-xs text-slate-500">
             All metrics derived consistently from active demo hyperspectral plot records
           </p>
         </div>
-        <span className="terra-pill border-cyan-500/30 bg-cyan-500/10 text-cyan-300">
+        <span className="terra-pill border-cyan-200 bg-cyan-50 text-cyan-800">
           Window: {dateRange === '7d' ? '7 Days' : dateRange === '30d' ? '30 Days' : 'Full Season'} • Demo Metrics
         </span>
       </div>
@@ -88,7 +84,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
           unit="acres"
           percentageIndicator={`${diseasedPct}% of total`}
           trendDirection="down"
-          trendLabel="Confirmed pathogen clusters"
+          trendLabel="Illustrative demo dataset"
           sparklineData={[115, 132, 158, 179, 196, kpis.diseaseAffectedArea]}
           accent="red"
           icon={<ShieldAlert className="h-4 w-4" />}
@@ -108,7 +104,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
 
         <KPICard
           title="Average Crop Health Index"
-          value={Math.max(0, +(kpis.averageCropHealthIndex - shift * 0.3).toFixed(1))}
+          value={kpis.averageCropHealthIndex}
           decimals={1}
           unit="/ 100"
           percentageIndicator={
@@ -138,9 +134,9 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
           value={kpis.diseaseDetectionConfidence}
           decimals={1}
           unit="%"
-          percentageIndicator="3D-CNN + ViT"
+          percentageIndicator="Demo placeholder"
           trendDirection="up"
-          trendLabel="Mean spatial-spectral confidence"
+          trendLabel="Not a validated live model result"
           sparklineData={[89.2, 90.4, 91.1, 91.8, 92.1, kpis.diseaseDetectionConfidence]}
           accent="cyan"
           icon={<CheckCircle2 className="h-4 w-4" />}
@@ -152,7 +148,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
           unit="cubes"
           percentageIndicator="138–274 bands"
           trendDirection="up"
-          trendLabel="GeoTIFF & HDF5 drone/sat scans"
+          trendLabel="Illustrative demo records; not live scans"
           sparklineData={[142, 165, 181, 198, 211, kpis.totalHyperspectralImages]}
           accent="amber"
           icon={<Database className="h-4 w-4" />}

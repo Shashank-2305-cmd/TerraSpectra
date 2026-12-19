@@ -39,15 +39,15 @@ export const GISMonitoringPage: React.FC<GISMonitoringPageProps> = ({
       <div className="terra-card p-4">
         <div className="mb-3 flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-bold text-white">
-              Registered GeoJSON Farm Polygons (Demo Coordinates)
+            <h3 className="text-sm font-bold text-slate-900">
+              Example GeoJSON Farm Polygons (Demo Data)
             </h3>
-            <p className="text-xs text-slate-400">
-              Click any plot to fly the map camera and inspect spectral sub-zones
+            <p className="text-xs text-slate-600">
+              Select an example plot to inspect its synthetic boundary and visualization zones
             </p>
           </div>
-          <span className="terra-pill border-amber-500/35 bg-amber-500/10 text-amber-300">
-            {farms.length} Active Polygons
+          <span className="terra-pill border-amber-200 bg-amber-50 text-amber-800">
+            {farms.length} Demo Polygons
           </span>
         </div>
 
@@ -59,12 +59,12 @@ export const GISMonitoringPage: React.FC<GISMonitoringPageProps> = ({
               onClick={() => onSelectFarm(farm.id)}
               className={`rounded-xl border p-3.5 text-left transition ${
                 selectedFarmId === farm.id
-                  ? 'border-emerald-500/60 bg-emerald-500/10 shadow-glow'
-                  : 'border-[#1d344e] bg-[#08121f] hover:border-cyan-500/40'
+                  ? 'border-emerald-300 bg-emerald-50 shadow-glow'
+                  : 'border-slate-200 bg-white hover:border-cyan-300'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-xs font-bold text-white">
+                <span className="truncate text-xs font-bold text-slate-900">
                   {farm.name}
                 </span>
                 <span
@@ -75,17 +75,17 @@ export const GISMonitoringPage: React.FC<GISMonitoringPageProps> = ({
                   {getRiskLabel(farm.riskLevel)}
                 </span>
               </div>
-              <div className="mt-1.5 text-[11px] text-slate-400">
+              <div className="mt-1.5 text-[11px] text-slate-600">
                 {farm.cropType} • {farm.totalAcreage} ac • Centroid:{' '}
-                <span className="font-mono text-slate-300">
+                <span className="font-mono text-slate-700">
                   {farm.centroid[1].toFixed(3)}, {farm.centroid[0].toFixed(3)}
                 </span>
               </div>
               <div className="mt-2 flex items-center justify-between text-xs">
-                <span className="text-emerald-300">
+                <span className="text-emerald-700">
                   Health: <strong>{farm.healthIndex}</strong>
                 </span>
-                <span className="text-amber-300">
+                <span className="text-amber-800">
                   Risk: <strong>{farm.diseaseProbability}%</strong>
                 </span>
               </div>

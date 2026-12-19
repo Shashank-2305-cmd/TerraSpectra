@@ -41,7 +41,7 @@ export const CropHealthAnalytics: React.FC<CropHealthAnalyticsProps> = ({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="terra-card p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">
+            <span className="text-xs font-medium text-slate-600">
               Healthy Vegetation
             </span>
             <Sprout className="h-4 w-4 text-emerald-400" />
@@ -49,14 +49,14 @@ export const CropHealthAnalytics: React.FC<CropHealthAnalyticsProps> = ({
           <div className="mt-2 font-mono text-2xl font-bold text-emerald-400">
             {healthyPct}%
           </div>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-slate-600">
             {kpis.healthyCropArea} acres optimal canopy
           </p>
         </div>
 
         <div className="terra-card p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">
+            <span className="text-xs font-medium text-slate-600">
               Stressed Vegetation
             </span>
             <AlertTriangle className="h-4 w-4 text-amber-400" />
@@ -64,14 +64,14 @@ export const CropHealthAnalytics: React.FC<CropHealthAnalyticsProps> = ({
           <div className="mt-2 font-mono text-2xl font-bold text-amber-400">
             {stressedPct}%
           </div>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-slate-600">
             Early red-edge spectral stress
           </p>
         </div>
 
         <div className="terra-card p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">
+            <span className="text-xs font-medium text-slate-600">
               Diseased Vegetation
             </span>
             <ShieldAlert className="h-4 w-4 text-rose-400" />
@@ -79,14 +79,14 @@ export const CropHealthAnalytics: React.FC<CropHealthAnalyticsProps> = ({
           <div className="mt-2 font-mono text-2xl font-bold text-rose-400">
             {diseasedPct}%
           </div>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-slate-600">
             {kpis.diseaseAffectedArea} acres pathogen-affected
           </p>
         </div>
 
         <div className="terra-card p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">
+            <span className="text-xs font-medium text-slate-600">
               Avg Vegetation Health Score
             </span>
             <Activity className="h-4 w-4 text-cyan-400" />
@@ -94,7 +94,7 @@ export const CropHealthAnalytics: React.FC<CropHealthAnalyticsProps> = ({
           <div className="mt-2 font-mono text-2xl font-bold text-cyan-300">
             {kpis.averageCropHealthIndex} / 100
           </div>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-slate-600">
             Across {kpis.totalAnalysedArea} demo acres
           </p>
         </div>

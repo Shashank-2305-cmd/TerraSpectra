@@ -46,7 +46,7 @@ export const DiseasePredictionPanel: React.FC<DiseasePredictionPanelProps> = ({
 
   if (!activeFarm || !activePrediction) {
     return (
-      <div className="terra-card p-8 text-center text-sm text-slate-400">
+      <div className="terra-card p-8 text-center text-sm text-slate-600">
         No matching farm plots match your current filter. Clear the search or region filter to inspect predictions.
       </div>
     );
@@ -58,14 +58,14 @@ export const DiseasePredictionPanel: React.FC<DiseasePredictionPanelProps> = ({
       <div className="terra-card p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-bold text-white">
+            <h2 className="text-sm font-bold text-slate-900">
               Select Monitored Farm Plot
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               Click a plot to inspect predicted disease category, severity, and spectral curve (Demo Data)
             </p>
           </div>
-          <span className="terra-pill border-amber-500/35 bg-amber-500/10 text-amber-300">
+          <span className="terra-pill border-amber-200 bg-amber-50 text-amber-800">
             Demo Prediction Dataset
           </span>
         </div>
@@ -81,13 +81,13 @@ export const DiseasePredictionPanel: React.FC<DiseasePredictionPanelProps> = ({
                 className={`rounded-xl border p-3 text-left transition ${
                   selected
                     ? 'border-emerald-500/60 bg-emerald-500/15 shadow-glow'
-                    : 'border-[#1d344e] bg-[#08121f] hover:border-cyan-500/40'
+                    : 'border-slate-200 bg-white hover:border-cyan-300'
                 }`}
               >
-                <div className="truncate text-xs font-bold text-white">
+                <div className="truncate text-xs font-bold text-slate-900">
                   {farm.name}
                 </div>
-                <div className="mt-0.5 text-[11px] text-slate-400">
+                <div className="mt-0.5 text-[11px] text-slate-600">
                   {farm.cropType}
                 </div>
                 <div className="mt-2 flex items-center justify-between">
@@ -111,15 +111,15 @@ export const DiseasePredictionPanel: React.FC<DiseasePredictionPanelProps> = ({
       {/* Selected Farm Prediction Breakdown + Spectral Signature */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <div className="terra-card p-5 space-y-4 xl:col-span-7">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1a3048] pb-3">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3">
             <div>
               <div className="flex items-center gap-2">
-                <Radar className="h-5 w-5 text-emerald-400" />
-                <h3 className="text-base font-bold text-white">
+                <Radar className="h-5 w-5 text-emerald-700" />
+                <h3 className="text-base font-bold text-slate-900">
                   {activeFarm.name}
                 </h3>
               </div>
-              <p className="mt-0.5 text-xs text-slate-400">
+              <p className="mt-0.5 text-xs text-slate-600">
                 Crop Type: <strong className="text-slate-200">{activeFarm.cropType}</strong> • Region: {activeFarm.region}
               </p>
             </div>
@@ -135,76 +135,76 @@ export const DiseasePredictionPanel: React.FC<DiseasePredictionPanelProps> = ({
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-              <div className="text-[11px] text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="text-[11px] text-slate-600">
                 Predicted Disease Category
               </div>
-              <div className="mt-1 text-xs font-bold text-white">
+              <div className="mt-1 text-xs font-bold text-slate-900">
                 {activePrediction.predictedDisease}
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-              <div className="text-[11px] text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="text-[11px] text-slate-600">
                 Disease Probability
               </div>
-              <div className="mt-1 font-mono text-xl font-bold text-amber-300">
+              <div className="mt-1 font-mono text-xl font-bold text-amber-800">
                 {activePrediction.diseaseProbability}%
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-              <div className="text-[11px] text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="text-[11px] text-slate-600">
                 Disease Severity
               </div>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className="font-mono text-xl font-bold text-orange-300">
                   {activePrediction.severity}
                 </span>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-slate-600">
                   ({activePrediction.severityScore}/100)
                 </span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-              <div className="text-[11px] text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="text-[11px] text-slate-600">
                 Confidence Score
               </div>
               <div className="mt-1 flex items-center gap-1.5 font-mono text-xl font-bold text-cyan-300">
-                <CheckCircle2 className="h-4 w-4 text-cyan-400" />
+                <CheckCircle2 className="h-4 w-4 text-cyan-700" />
                 {activePrediction.confidenceScore}%
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-              <div className="text-[11px] text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="text-[11px] text-slate-600">
                 Affected & Stressed Acreage
               </div>
               <div className="mt-1 font-mono text-xl font-bold text-rose-300">
                 {activePrediction.affectedAcreage}{' '}
-                <span className="text-xs font-normal text-slate-400">
+                <span className="text-xs font-normal text-slate-600">
                   / {activeFarm.totalAcreage} ac
                 </span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-3">
-              <div className="text-[11px] text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="text-[11px] text-slate-600">
                 Recommended Monitoring Status
               </div>
-              <div className="mt-1 text-xs font-semibold text-emerald-300">
+              <div className="mt-1 text-xs font-semibold text-emerald-800">
                 {activePrediction.recommendedMonitoringStatus}
               </div>
             </div>
           </div>
 
           <div className="rounded-xl border border-emerald-500/25 bg-emerald-950/20 p-3.5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
+            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800">
               <ShieldAlert className="h-4 w-4" />
               <span>Recommended Agronomy Action</span>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-slate-300">
+            <p className="mt-1 text-xs leading-relaxed text-slate-700">
               {activePrediction.recommendedAction}
             </p>
           </div>
@@ -214,14 +214,14 @@ export const DiseasePredictionPanel: React.FC<DiseasePredictionPanelProps> = ({
         <div className="terra-card p-5 xl:col-span-5">
           <div className="mb-3 flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-white">
+              <h3 className="text-sm font-bold text-slate-900">
                 Spectral Reflectance Signature
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Healthy baseline vs observed plot reflectance (450–1020 nm)
               </p>
             </div>
-            <Sprout className="h-4 w-4 text-emerald-400" />
+            <Sprout className="h-4 w-4 text-emerald-700" />
           </div>
 
           <div className="h-72 w-full">
@@ -283,15 +283,15 @@ export const DiseasePredictionPanel: React.FC<DiseasePredictionPanelProps> = ({
       <div className="terra-card overflow-hidden p-4">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Activity className="h-4 w-4 text-cyan-400" />
-            <h3 className="text-sm font-bold text-white">
+            <Activity className="h-4 w-4 text-cyan-700" />
+            <h3 className="text-sm font-bold text-slate-900">
               Sub-Field Zone Risk Matrix — {activeFarm.name}
             </h3>
           </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#1d344e] text-slate-400">
+            <thead className="border-b border-slate-200 text-slate-600">
               <tr>
                 <th className="py-2 pr-4">Zone Name</th>
                 <th className="py-2 pr-4">Status</th>
@@ -302,25 +302,25 @@ export const DiseasePredictionPanel: React.FC<DiseasePredictionPanelProps> = ({
                 <th className="py-2">Risk Tier</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#132438]">
+            <tbody className="divide-y divide-slate-200">
               {activeFarm.zones.map((z) => (
-                <tr key={z.id} className="hover:bg-[#0d1c2e]/70">
-                  <td className="py-2.5 pr-4 font-medium text-white">
+                <tr key={z.id} className="hover:bg-slate-50">
+                  <td className="py-2.5 pr-4 font-medium text-slate-900">
                     {z.name}
                   </td>
-                  <td className="py-2.5 pr-4 capitalize text-slate-300">
+                  <td className="py-2.5 pr-4 capitalize text-slate-700">
                     {z.status}
                   </td>
                   <td className="py-2.5 pr-4 font-mono text-slate-200">
                     {z.acreage} ac
                   </td>
-                  <td className="py-2.5 pr-4 font-mono text-emerald-300">
+                  <td className="py-2.5 pr-4 font-mono text-emerald-800">
                     {z.healthIndex}/100
                   </td>
                   <td className="py-2.5 pr-4 font-mono text-cyan-300">
                     {z.ndviEstimate}
                   </td>
-                  <td className="py-2.5 pr-4 font-mono text-amber-300">
+                  <td className="py-2.5 pr-4 font-mono text-amber-800">
                     {z.diseaseProbability}%
                   </td>
                   <td className="py-2.5">

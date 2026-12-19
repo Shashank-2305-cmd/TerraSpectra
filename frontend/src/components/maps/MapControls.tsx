@@ -46,8 +46,8 @@ export const MapControls: React.FC<MapControlsProps> = ({
   return (
     <div className="pointer-events-none absolute right-3 top-3 z-20 flex flex-col items-end gap-2.5">
       {/* Basemap Style Selector */}
-      <div className="pointer-events-auto flex items-center gap-1 rounded-xl border border-[#1d344e] bg-[#07111e]/90 p-1 shadow-xl backdrop-blur-md">
-        <Satellite className="ml-1.5 mr-1 h-3.5 w-3.5 text-cyan-400" />
+      <div className="pointer-events-auto flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-xl backdrop-blur-md">
+        <Satellite className="ml-1.5 mr-1 h-3.5 w-3.5 text-cyan-700" />
         {(
           [
             { id: 'satellite', label: 'Satellite' },
@@ -61,8 +61,8 @@ export const MapControls: React.FC<MapControlsProps> = ({
             onClick={() => onChangeMapStyle(mode.id)}
             className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
               mapStyle === mode.id
-                ? 'bg-emerald-500/25 text-emerald-300 ring-1 ring-emerald-500/40'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-emerald-500/25 text-emerald-800 ring-1 ring-emerald-500/40'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             {mode.label}
@@ -71,12 +71,12 @@ export const MapControls: React.FC<MapControlsProps> = ({
       </div>
 
       {/* Navigation Buttons */}
-      <div className="pointer-events-auto flex flex-col gap-1 rounded-xl border border-[#1d344e] bg-[#07111e]/90 p-1 shadow-xl backdrop-blur-md">
+      <div className="pointer-events-auto flex flex-col gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-xl backdrop-blur-md">
         <button
           type="button"
           onClick={onZoomIn}
           title="Zoom In"
-          className="rounded-lg p-1.5 text-slate-300 transition hover:bg-[#14263c] hover:text-white"
+          className="rounded-lg p-1.5 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
         >
           <Plus className="h-4 w-4" />
         </button>
@@ -84,7 +84,7 @@ export const MapControls: React.FC<MapControlsProps> = ({
           type="button"
           onClick={onZoomOut}
           title="Zoom Out"
-          className="rounded-lg p-1.5 text-slate-300 transition hover:bg-[#14263c] hover:text-white"
+          className="rounded-lg p-1.5 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
         >
           <Minus className="h-4 w-4" />
         </button>
@@ -94,8 +94,8 @@ export const MapControls: React.FC<MapControlsProps> = ({
           title="Toggle 3D Pitch & Rotation"
           className={`rounded-lg p-1.5 transition ${
             is3DTilt
-              ? 'bg-cyan-500/20 text-cyan-300'
-              : 'text-slate-300 hover:bg-[#14263c] hover:text-white'
+              ? 'bg-cyan-500/20 text-cyan-800'
+              : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
           }`}
         >
           <RotateCw className="h-4 w-4" />
@@ -104,28 +104,28 @@ export const MapControls: React.FC<MapControlsProps> = ({
           type="button"
           onClick={onResetView}
           title="Reset Camera & Bearing"
-          className="rounded-lg p-1.5 text-slate-300 transition hover:bg-[#14263c] hover:text-white"
+          className="rounded-lg p-1.5 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
         >
           <Compass className="h-4 w-4" />
         </button>
       </div>
 
       {/* Layer Visibility Panel */}
-      <div className="pointer-events-auto w-48 rounded-xl border border-[#1d344e] bg-[#07111e]/90 p-3 shadow-xl backdrop-blur-md">
-        <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
-          <Layers className="h-3.5 w-3.5 text-emerald-400" />
+      <div className="pointer-events-auto w-48 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-xl backdrop-blur-md">
+        <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-700">
+          <Layers className="h-3.5 w-3.5 text-emerald-700" />
           <span>GIS Layers</span>
         </div>
         <div className="space-y-1.5">
           {LAYER_LABELS.map(({ key, label }) => (
             <label
               key={key}
-              className="flex cursor-pointer items-center justify-between rounded-lg px-1.5 py-1 text-xs text-slate-300 transition hover:bg-[#112237]/70"
+              className="flex cursor-pointer items-center justify-between rounded-lg px-1.5 py-1 text-xs text-slate-700 transition hover:bg-slate-100"
             >
               <span className="flex items-center gap-1.5">
                 <Eye
                   className={`h-3 w-3 ${
-                    visibility[key] ? 'text-emerald-400' : 'text-slate-600'
+                    visibility[key] ? 'text-emerald-700' : 'text-slate-600'
                   }`}
                 />
                 {label}

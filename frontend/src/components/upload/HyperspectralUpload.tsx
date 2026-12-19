@@ -16,6 +16,8 @@ import {
   validateHyperspectralFile,
 } from '../../services/uploadService';
 
+import { requestPredictionForFile } from '../../services/predictionService';
+
 import type {
   FileDetailsResponse,
   UploadMetadataResponse,
@@ -51,11 +53,22 @@ export const HyperspectralUpload: React.FC = () => {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewSupported, setPreviewSupported] = useState(false);
 
+  // ML analysis states
+  const [analysisBusy, setAnalysisBusy] = useState(false);
+  const [analysisError, setAnalysisError] = useState<string | null>(null);
+  const [analysisResult, setAnalysisResult] = useState<unknown>(null);
+
+  // Handle file selection and validation
   const handleFileSelection = (file: File | null) => {
     setUploadMetadata(null);
     setFileDetails(null);
     setUploadSource(null);
     setErrorMessage(null);
+
+    setAnalysisBusy(false);
+    setAnalysisError(null);
+    setAnalysisResult(null);
+
     setProgress(0);
     setStage('idle');
 
@@ -84,6 +97,7 @@ export const HyperspectralUpload: React.FC = () => {
 
     setStatusMessage('File validated and ready for upload');
 
+    // Attempt browser preview for TIFF files
     if (
       file.name.toLowerCase().endsWith('.tif') ||
       file.name.toLowerCase().endsWith('.tiff')
@@ -105,6 +119,7 @@ export const HyperspectralUpload: React.FC = () => {
     }
   };
 
+  // Handle drag and drop
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     event.stopPropagation();
@@ -114,6 +129,7 @@ export const HyperspectralUpload: React.FC = () => {
     handleFileSelection(event.dataTransfer.files?.[0] ?? null);
   };
 
+  // Upload selected file to FastAPI
   const handleUpload = async () => {
     if (!selectedFile) return;
 
@@ -130,6 +146,10 @@ export const HyperspectralUpload: React.FC = () => {
       setUploadMetadata(null);
       setFileDetails(null);
       setUploadSource(null);
+
+      setAnalysisBusy(false);
+      setAnalysisError(null);
+      setAnalysisResult(null);
 
       setStage('uploading');
       setStatusMessage('Uploading file to FastAPI...');
@@ -159,10 +179,14 @@ export const HyperspectralUpload: React.FC = () => {
 
         setFileDetails(details);
         setStage('completed');
-        setStatusMessage('File uploaded and metadata verified successfully.');
+        setStatusMessage(
+          'File uploaded and metadata verified successfully.'
+        );
       } else {
         setStage('completed');
-        setStatusMessage('Demo upload completed. No real backend upload occurred.');
+        setStatusMessage(
+          'Demo upload completed. No real backend upload occurred.'
+        );
       }
     } catch (error: unknown) {
       setStage('error');
@@ -176,18 +200,49 @@ export const HyperspectralUpload: React.FC = () => {
     }
   };
 
+  // Request ML analysis from backend
+  const handleRequestAnalysis = async () => {
+    if (!uploadMetadata?.file_id || uploadSource !== 'live-api') {
+      setAnalysisError(
+        'Upload a real file to the backend before requesting analysis.'
+      );
+      return;
+    }
+
+    try {
+      setAnalysisBusy(true);
+      setAnalysisError(null);
+      setAnalysisResult(null);
+
+      const result = await requestPredictionForFile(
+        uploadMetadata.file_id
+      );
+
+      setAnalysisResult(result.payload);
+    } catch (error: unknown) {
+      setAnalysisError(
+        error instanceof Error
+          ? error.message
+          : 'Unexpected error while requesting ML analysis.'
+      );
+    } finally {
+      setAnalysisBusy(false);
+    }
+  };
+
   const isBusy = stage === 'uploading' || stage === 'processing';
 
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+      {/* Upload section */}
       <div className="terra-card p-5 space-y-5 xl:col-span-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-white">
+            <h2 className="text-base font-bold text-slate-900">
               Hyperspectral Image Ingestion
             </h2>
 
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               TIFF, GeoTIFF and HDF5 file upload up to 100 MB
             </p>
           </div>
@@ -197,6 +252,7 @@ export const HyperspectralUpload: React.FC = () => {
           </span>
         </div>
 
+        {/* Drag and drop area */}
         <div
           onDragEnter={(event) => {
             event.preventDefault();
@@ -214,18 +270,18 @@ export const HyperspectralUpload: React.FC = () => {
           className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition-all ${
             dragActive
               ? 'border-emerald-400 bg-emerald-500/10 shadow-glow'
-              : 'border-[#223e5e] bg-[#08121f]/80 hover:border-cyan-500/50'
+              : 'border-slate-300 bg-white/80 hover:border-cyan-300'
           }`}
         >
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-400">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-700">
             <UploadCloud className="h-7 w-7" />
           </div>
 
-          <h3 className="mt-4 text-sm font-semibold text-white">
+          <h3 className="mt-4 text-sm font-semibold text-slate-900">
             Drag & drop hyperspectral file here
           </h3>
 
-          <p className="mt-1 max-w-md text-xs text-slate-400">
+          <p className="mt-1 max-w-md text-xs text-slate-600">
             Accepted: {ALLOWED_HYPERSPECTRAL_EXTENSIONS.join(', ')} • Maximum
             size: 100 MB
           </p>
@@ -262,7 +318,7 @@ export const HyperspectralUpload: React.FC = () => {
 
                 handleFileSelection(sample);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#1d344e] bg-[#0f1e30] px-4 py-2 text-xs font-medium text-slate-300 transition hover:border-emerald-500/40 hover:text-white disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-emerald-300 hover:text-slate-900 disabled:opacity-50"
             >
               <Sparkles className="h-3.5 w-3.5 text-amber-400" />
               Load Sample .TIFF
@@ -270,6 +326,7 @@ export const HyperspectralUpload: React.FC = () => {
           </div>
         </div>
 
+        {/* Upload progress */}
         <UploadProgress
           file={selectedFile}
           progress={progress}
@@ -278,14 +335,15 @@ export const HyperspectralUpload: React.FC = () => {
           errorMessage={errorMessage}
         />
 
+        {/* File inspection */}
         {selectedFile && !errorMessage && (
-          <div className="rounded-xl border border-[#1d344e] bg-[#08121f] p-4">
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-200">
                 File Inspection
               </span>
 
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-slate-600">
                 {previewSupported ? 'Browser Preview' : 'File Metadata'}
               </span>
             </div>
@@ -294,26 +352,26 @@ export const HyperspectralUpload: React.FC = () => {
               <img
                 src={previewUrl}
                 alt={selectedFile.name}
-                className="max-h-56 w-full rounded-lg border border-[#1d344e] object-contain bg-black/40"
+                className="max-h-56 w-full rounded-lg border border-slate-200 object-contain bg-black/40"
               />
             ) : (
-              <div className="flex items-start gap-3 rounded-lg border border-[#1a3048] bg-[#0c1a2c] p-3 text-xs">
-                <FileSpreadsheet className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" />
+              <div className="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
+                <FileSpreadsheet className="mt-0.5 h-5 w-5 shrink-0 text-cyan-700" />
 
-                <div className="space-y-1 text-slate-300">
-                  <p className="font-medium text-white">
+                <div className="space-y-1 text-slate-700">
+                  <p className="font-medium text-slate-900">
                     File selected for backend upload
                   </p>
 
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-600">
                     Filename: {selectedFile.name}
                   </p>
 
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-600">
                     Size: {formatBytes(selectedFile.size)}
                   </p>
 
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-600">
                     MIME: {selectedFile.type || 'application/octet-stream'}
                   </p>
                 </div>
@@ -322,9 +380,10 @@ export const HyperspectralUpload: React.FC = () => {
           </div>
         )}
 
+        {/* Upload action */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-            <Info className="h-3.5 w-3.5 text-cyan-400" />
+          <div className="flex items-center gap-1.5 text-[11px] text-slate-600">
+            <Info className="h-3.5 w-3.5 text-cyan-700" />
 
             <span>
               Live mode uploads and retrieves metadata from FastAPI.
@@ -344,14 +403,15 @@ export const HyperspectralUpload: React.FC = () => {
         </div>
       </div>
 
+      {/* Upload result and analysis section */}
       <div className="terra-card p-5 space-y-4 xl:col-span-5">
-        <div className="flex items-center justify-between border-b border-[#1a3048] pb-3">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-3">
           <div>
-            <h3 className="text-sm font-bold text-white">
+            <h3 className="text-sm font-bold text-slate-900">
               Upload Result & File Metadata
             </h3>
 
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               Verified backend response
             </p>
           </div>
@@ -360,8 +420,8 @@ export const HyperspectralUpload: React.FC = () => {
             <span
               className={`terra-pill ${
                 uploadSource === 'live-api'
-                  ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300'
-                  : 'border-amber-500/35 bg-amber-500/15 text-amber-300'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                  : 'border-amber-200 bg-amber-50 text-amber-800'
               }`}
             >
               {uploadSource === 'live-api' ? 'Live FastAPI' : 'Demo'}
@@ -370,10 +430,10 @@ export const HyperspectralUpload: React.FC = () => {
         </div>
 
         {!uploadMetadata ? (
-          <div className="flex h-80 flex-col items-center justify-center rounded-xl border border-dashed border-[#1d344e] bg-[#08121f]/60 p-6 text-center">
+          <div className="flex h-80 flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-white/60 p-6 text-center">
             <Cpu className="h-10 w-10 text-slate-600" />
 
-            <p className="mt-3 text-sm font-medium text-slate-300">
+            <p className="mt-3 text-sm font-medium text-slate-700">
               No file uploaded yet
             </p>
 
@@ -384,8 +444,9 @@ export const HyperspectralUpload: React.FC = () => {
           </div>
         ) : (
           <div className="space-y-4">
+            {/* Upload status */}
             <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3.5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
+              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800">
                 <CheckCircle2 className="h-4 w-4" />
 
                 <span>
@@ -395,22 +456,23 @@ export const HyperspectralUpload: React.FC = () => {
                 </span>
               </div>
 
-              <p className="mt-2 text-[11px] text-slate-300">
+              <p className="mt-2 text-[11px] text-slate-700">
                 {uploadMetadata.message}
               </p>
             </div>
 
-            <div className="space-y-3 rounded-xl border border-[#1d344e] bg-[#08121f] p-3 text-xs">
+            {/* File metadata */}
+            <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-3 text-xs">
               <div>
-                <span className="text-slate-400">Filename</span>
+                <span className="text-slate-600">Filename</span>
 
-                <p className="mt-1 break-all font-medium text-white">
+                <p className="mt-1 break-all font-medium text-slate-900">
                   {uploadMetadata.filename}
                 </p>
               </div>
 
               <div>
-                <span className="text-slate-400">File ID</span>
+                <span className="text-slate-600">File ID</span>
 
                 <p className="mt-1 break-all font-mono text-cyan-300">
                   {uploadMetadata.file_id}
@@ -418,17 +480,17 @@ export const HyperspectralUpload: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-slate-400">File Type</span>
+                <span className="text-slate-600">File Type</span>
 
-                <p className="mt-1 text-white">
+                <p className="mt-1 text-slate-900">
                   {uploadMetadata.file_type}
                 </p>
               </div>
 
               <div>
-                <span className="text-slate-400">Upload Status</span>
+                <span className="text-slate-600">Upload Status</span>
 
-                <p className="mt-1 text-emerald-300">
+                <p className="mt-1 text-emerald-800">
                   {uploadMetadata.status}
                 </p>
               </div>
@@ -436,33 +498,33 @@ export const HyperspectralUpload: React.FC = () => {
               {fileDetails?.file && (
                 <>
                   <div>
-                    <span className="text-slate-400">Stored Filename</span>
+                    <span className="text-slate-600">Stored Filename</span>
 
-                    <p className="mt-1 break-all text-white">
+                    <p className="mt-1 break-all text-slate-900">
                       {fileDetails.file.stored_filename}
                     </p>
                   </div>
 
                   <div>
-                    <span className="text-slate-400">Actual File Size</span>
+                    <span className="text-slate-600">Actual File Size</span>
 
-                    <p className="mt-1 text-white">
+                    <p className="mt-1 text-slate-900">
                       {formatBytes(fileDetails.file.size_bytes)}
                     </p>
                   </div>
 
                   <div>
-                    <span className="text-slate-400">Uploaded At</span>
+                    <span className="text-slate-600">Uploaded At</span>
 
-                    <p className="mt-1 break-all text-white">
+                    <p className="mt-1 break-all text-slate-900">
                       {new Date(fileDetails.file.uploaded_at).toLocaleString()}
                     </p>
                   </div>
 
                   <div>
-                    <span className="text-slate-400">Metadata Status</span>
+                    <span className="text-slate-600">Metadata Status</span>
 
-                    <p className="mt-1 text-emerald-300">
+                    <p className="mt-1 text-emerald-800">
                       {fileDetails.file.status}
                     </p>
                   </div>
@@ -470,18 +532,68 @@ export const HyperspectralUpload: React.FC = () => {
               )}
             </div>
 
+            {/* ML status */}
             <div className="rounded-xl border border-amber-500/30 bg-amber-950/20 p-3 text-xs">
-              <div className="flex items-center gap-2 font-semibold text-amber-300">
+              <div className="flex items-center gap-2 font-semibold text-amber-800">
                 <Info className="h-4 w-4" />
-                ML Analysis Pending
+                ML Analysis Status
               </div>
 
-              <p className="mt-2 text-[11px] leading-relaxed text-slate-300">
-                File upload and metadata retrieval are complete. Real crop
-                disease predictions, risk percentages, confidence scores and
-                geospatial heatmaps will appear after the ML inference API is
-                integrated and verified.
+              <p className="mt-2 text-[11px] leading-relaxed text-slate-700">
+                Upload and metadata verification are complete. Real disease
+                predictions require a validated model checkpoint and an
+                operational inference pipeline.
               </p>
+            </div>
+
+            {/* ML analysis action */}
+            <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+              <div>
+                <h4 className="text-sm font-semibold text-slate-900">
+                  ML Disease Analysis
+                </h4>
+
+                <p className="mt-1 text-xs text-slate-600">
+                  Submit the uploaded file to the registered FastAPI
+                  prediction endpoint.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleRequestAnalysis}
+                disabled={analysisBusy || uploadSource !== 'live-api'}
+                className="rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-4 py-2 text-xs font-bold text-[#041019] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {analysisBusy
+                  ? 'Requesting Analysis...'
+                  : 'Request ML Analysis'}
+              </button>
+
+              {uploadSource !== 'live-api' && (
+                <p className="text-xs text-amber-800">
+                  ML analysis requires a real backend upload. Demo uploads
+                  cannot be analysed.
+                </p>
+              )}
+
+              {analysisError && (
+                <div className="rounded-lg border border-amber-500/30 bg-amber-950/20 p-3 text-xs text-amber-200">
+                  <strong>Analysis unavailable:</strong> {analysisError}
+                </div>
+              )}
+
+              {analysisResult !== null && (
+                <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-3">
+                  <p className="text-xs font-semibold text-emerald-800">
+                    Backend prediction response received
+                  </p>
+
+                  <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-words text-[11px] text-slate-700">
+                    {JSON.stringify(analysisResult, null, 2)}
+                  </pre>
+                </div>
+              )}
             </div>
           </div>
         )}

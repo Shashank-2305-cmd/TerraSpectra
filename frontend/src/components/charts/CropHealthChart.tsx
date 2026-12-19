@@ -23,8 +23,8 @@ export const CropHealthChart: React.FC<CropHealthChartProps> = ({
   return (
     <div className="terra-card flex flex-col p-4">
       <div className="mb-3">
-        <h3 className="text-sm font-bold text-white">{title}</h3>
-        <p className="text-xs text-slate-400">{subtitle}</p>
+        <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+        <p className="text-xs text-slate-600">{subtitle}</p>
       </div>
 
       <div className="h-64 w-full">
@@ -37,7 +37,7 @@ export const CropHealthChart: React.FC<CropHealthChartProps> = ({
               cx="50%"
               cy="48%"
               outerRadius={82}
-              stroke="#07111e"
+              stroke="#ffffff"
               strokeWidth={2}
               paddingAngle={2}
             >
@@ -61,7 +61,7 @@ export const CropHealthChart: React.FC<CropHealthChartProps> = ({
             <Legend
               verticalAlign="bottom"
               height={32}
-              wrapperStyle={{ fontSize: '11px', color: '#cbd5e1' }}
+              wrapperStyle={{ fontSize: '11px', color: '#475569' }}
             />
           </PieChart>
         </ResponsiveContainer>
