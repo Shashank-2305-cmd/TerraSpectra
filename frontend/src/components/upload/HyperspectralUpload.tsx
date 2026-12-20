@@ -1,4 +1,4 @@
-
+﻿
 import React, { useRef, useState } from 'react';
 import {
   CheckCircle2,
@@ -282,7 +282,7 @@ export const HyperspectralUpload: React.FC = () => {
           </h3>
 
           <p className="mt-1 max-w-md text-xs text-slate-600">
-            Accepted: {ALLOWED_HYPERSPECTRAL_EXTENSIONS.join(', ')} • Maximum
+            Accepted: {ALLOWED_HYPERSPECTRAL_EXTENSIONS.join(', ')} â€¢ Maximum
             size: 100 MB
           </p>
 
@@ -583,17 +583,34 @@ export const HyperspectralUpload: React.FC = () => {
                 </div>
               )}
 
-              {analysisResult !== null && (
-                <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-3">
-                  <p className="text-xs font-semibold text-emerald-800">
-                    Backend prediction response received
-                  </p>
-
-                  <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-words text-[11px] text-slate-700">
-                    {JSON.stringify(analysisResult, null, 2)}
-                  </pre>
-                </div>
-              )}
+              {analysisResult !== null && (() => {
+                const result = analysisResult as {
+                  disease_name?: string;
+                  predicted_severity?: number;
+                  prediction?: string;
+                  message?: string;
+                };
+                return (
+                  <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-4">
+                    <p className="text-sm font-semibold text-emerald-800">
+                      Yellow Rust Prediction
+                    </p>
+                    <p className="mt-3 text-xs text-slate-600">Detected disease</p>
+                    <p className="text-lg font-bold text-slate-900">
+                      {result.disease_name ?? 'Prediction completed'}
+                    </p>
+                    <p className="mt-3 text-xs text-slate-600">Predicted severity</p>
+                    <p className="text-2xl font-bold text-emerald-700">
+                      {typeof result.predicted_severity === 'number'
+                        ? `${result.predicted_severity.toFixed(2)}%`
+                        : result.prediction ?? 'Unavailable'}
+                    </p>
+                    {result.message && (
+                      <p className="mt-2 text-xs text-slate-600">{result.message}</p>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
           </div>
         )}
@@ -601,3 +618,4 @@ export const HyperspectralUpload: React.FC = () => {
     </div>
   );
 };
+
