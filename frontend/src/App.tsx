@@ -30,7 +30,6 @@ export function App() {
   const [demoMode, setDemoMode] = useState<boolean>(() => isDemoModeEnabled());
   const [autoRefresh, setAutoRefresh] = useState<boolean>(true);
   const [refreshIntervalSec, setRefreshIntervalSec] = useState<number>(10);
-  const [telemetryTick, setTelemetryTick] = useState<number>(0);
   const [lastUpdated, setLastUpdated] = useState<string>(() =>
     new Date().toLocaleTimeString([], { hour12: false })
   );
@@ -48,7 +47,6 @@ export function App() {
     ]);
     setFarms(farmsRes.data);
     setBackendHealth(healthRes);
-    setTelemetryTick((t) => t + 1);
     setLastUpdated(new Date().toLocaleTimeString([], { hour12: false }));
   }, []);
 
@@ -57,7 +55,6 @@ export function App() {
   }, [refreshData, demoMode]);
 
   useAutoRefresh(autoRefresh, refreshIntervalSec * 1000, () => {
-    setTelemetryTick((t) => t + 1);
     setLastUpdated(new Date().toLocaleTimeString([], { hour12: false }));
   });
 
@@ -66,38 +63,15 @@ export function App() {
     setDemoMode(enabled);
   };
 
-  const liveFarms = useMemo(() => {
-    if (telemetryTick === 0) return farms;
-    const phase = telemetryTick % 4;
-    const offsets = [0, 0.3, -0.2, 0.1];
-    const delta = offsets[phase] ?? 0;
-
-    return farms.map((farm, idx) => {
-      const sign = idx % 2 === 0 ? 1 : -1;
-      const nextProb = +Math.min(
-        99,
-        Math.max(1, farm.diseaseProbability + delta * sign)
-      ).toFixed(1);
-      const nextHealth = +Math.min(
-        99,
-        Math.max(10, farm.healthIndex - delta * sign * 0.6)
-      ).toFixed(1);
-      return {
-        ...farm,
-        diseaseProbability: nextProb,
-        healthIndex: nextHealth,
-      };
-    });
-  }, [farms, telemetryTick]);
 
   const regions = useMemo(
-    () => Array.from(new Set(liveFarms.map((f) => f.region))),
-    [liveFarms]
+    () => Array.from(new Set(farms.map((f) => f.region))),
+    [farms]
   );
 
   const filteredFarms = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return liveFarms.filter((farm) => {
+    return farms.filter((farm) => {
       if (selectedRegion !== 'all' && farm.region !== selectedRegion) {
         return false;
       }
@@ -117,7 +91,7 @@ export function App() {
         farm.region.toLowerCase().includes(q)
       );
     });
-  }, [liveFarms, selectedRegion, selectedFarmId, searchQuery, activePage]);
+  }, [farms, selectedRegion, selectedFarmId, searchQuery, activePage]);
 
   const renderPage = () => {
     switch (activePage) {
@@ -125,7 +99,7 @@ export function App() {
         return (
           <DashboardPage
             farms={filteredFarms}
-            totalFarmCount={liveFarms.length}
+            totalFarmCount={farms.length}
             heatmapPoints={DEMO_HEATMAP_POINTS}
             tileMarkers={DEMO_TILE_MARKERS}
             selectedFarmId={selectedFarmId}
@@ -137,7 +111,6 @@ export function App() {
             lastUpdated={lastUpdated}
             onManualRefresh={() => void refreshData()}
             backendHealth={backendHealth}
-            telemetryTick={telemetryTick}
             dateRange={dateRange}
           />
         );

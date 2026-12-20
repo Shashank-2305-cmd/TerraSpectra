@@ -43,7 +43,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const navItems: NavItem[] = [
     { id: 'dashboard', label: 'Executive Dashboard', icon: LayoutDashboard },
-    { id: 'gis', label: 'GIS Monitoring', icon: MapIcon, badge: 'LIVE' },
+    { id: 'gis', label: 'GIS Monitoring', icon: MapIcon, badge: 'DEMO' },
     {
       id: 'prediction',
       label: 'Disease Prediction',
@@ -72,12 +72,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[#1a3048] bg-[#07111e]/95 backdrop-blur-xl transition-all duration-300 ease-in-out lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-slate-200 bg-white backdrop-blur-xl transition-all duration-300 ease-in-out lg:static lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         } ${collapsed ? 'lg:w-20' : 'lg:w-64'} w-64`}
       >
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between border-b border-[#1a3048] px-4">
+        <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4">
           <button
             type="button"
             onClick={() => handleSelect('dashboard')}
@@ -102,11 +102,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {!collapsed && (
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="truncate text-base font-bold tracking-tight text-white">
+                  <span className="truncate text-base font-bold tracking-tight text-slate-900">
                     TerraSpectra
                   </span>
                 </div>
-                <p className="truncate text-[11px] font-medium text-emerald-400/90">
+                <p className="truncate text-[11px] font-medium text-emerald-700">
                   Hyperspectral Ag-Intel
                 </p>
               </div>
@@ -116,7 +116,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 lg:hidden"
             aria-label="Close navigation"
           >
             <X className="h-5 w-5" />
@@ -142,16 +142,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 title={collapsed ? item.label : undefined}
                 className={`group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-gradient-to-r from-emerald-500/20 via-emerald-500/10 to-cyan-500/10 text-emerald-300 ring-1 ring-emerald-500/40 shadow-glow'
-                    : 'text-slate-400 hover:bg-[#112237]/80 hover:text-slate-100'
+                    ? 'bg-gradient-to-r from-emerald-500/20 via-emerald-500/10 to-cyan-500/10 text-emerald-700 ring-1 ring-emerald-500/40 shadow-glow'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
                 <div className="flex items-center gap-3 overflow-hidden">
                   <Icon
                     className={`h-5 w-5 shrink-0 transition-colors ${
                       isActive
-                        ? 'text-emerald-400'
-                        : 'text-slate-400 group-hover:text-cyan-300'
+                        ? 'text-emerald-700'
+                        : 'text-slate-500 group-hover:text-cyan-700'
                     }`}
                   />
                   {!collapsed && <span className="truncate">{item.label}</span>}
@@ -161,8 +161,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <span
                     className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                       item.badge === 'LIVE'
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                        : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                        ? 'bg-emerald-500/20 text-emerald-700 border border-emerald-500/30'
+                        : 'bg-amber-500/20 text-amber-800 border border-amber-500/30'
                     }`}
                   >
                     {item.badge}
@@ -174,15 +174,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </nav>
 
         {/* Bottom Status + Collapse Toggle */}
-        <div className="border-t border-[#1a3048] p-3 space-y-2">
+        <div className="border-t border-slate-200 p-3 space-y-2">
           {!collapsed && (
-            <div className="rounded-xl border border-emerald-500/20 bg-emerald-950/25 p-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
-                <Activity className="h-3.5 w-3.5 animate-pulse text-emerald-400" />
-                <span>3D-CNN + ViT Pipeline</span>
+            <div className="rounded-xl border border-emerald-500/20 bg-emerald-50 p-3">
+              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                <Activity className="h-3.5 w-3.5 animate-pulse text-emerald-700" />
+                <span>ML Inference Pending</span>
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
-                Early spectral stress monitoring across hyperspectral farm cubes.
+              <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
+                The prediction API is connected, but validated model inference is not yet available.
               </p>
             </div>
           )}
@@ -190,7 +190,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="hidden w-full items-center justify-center gap-2 rounded-xl border border-[#1d344e] bg-[#0b1726] py-2 text-xs font-medium text-slate-300 transition hover:border-emerald-500/40 hover:text-white lg:flex"
+            className="hidden w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-medium text-slate-600 transition hover:border-emerald-500/40 hover:text-slate-900 lg:flex"
           >
             {collapsed ? (
               <ChevronRight className="h-4 w-4" />

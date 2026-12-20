@@ -32,29 +32,29 @@ const ACCENT_MAP: Record<
   green: {
     stroke: '#10b981',
     fill: 'rgba(16, 185, 129, 0.22)',
-    iconBg: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
-    badge: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/25',
+    iconBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    badge: 'text-emerald-800 bg-emerald-50 border-emerald-200',
     borderHover: 'hover:border-emerald-500/45',
   },
   cyan: {
     stroke: '#06b6d4',
     fill: 'rgba(6, 182, 212, 0.22)',
-    iconBg: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
-    badge: 'text-cyan-300 bg-cyan-500/10 border-cyan-500/25',
+    iconBg: 'bg-cyan-50 text-cyan-700 border-cyan-200',
+    badge: 'text-cyan-800 bg-cyan-50 border-cyan-200',
     borderHover: 'hover:border-cyan-500/45',
   },
   amber: {
     stroke: '#f59e0b',
     fill: 'rgba(245, 158, 11, 0.22)',
-    iconBg: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
-    badge: 'text-amber-300 bg-amber-500/10 border-amber-500/25',
+    iconBg: 'bg-amber-50 text-amber-700 border-amber-200',
+    badge: 'text-amber-800 bg-amber-50 border-amber-200',
     borderHover: 'hover:border-amber-500/45',
   },
   red: {
     stroke: '#ef4444',
     fill: 'rgba(239, 68, 68, 0.22)',
-    iconBg: 'bg-rose-500/15 text-rose-400 border-rose-500/30',
-    badge: 'text-rose-300 bg-rose-500/10 border-rose-500/25',
+    iconBg: 'bg-rose-50 text-rose-700 border-rose-200',
+    badge: 'text-rose-800 bg-rose-50 border-rose-200',
     borderHover: 'hover:border-rose-500/45',
   },
 };
@@ -82,13 +82,13 @@ export const KPICard: React.FC<KPICardProps> = ({
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="truncate text-xs font-medium text-slate-400">{title}</p>
+          <p className="truncate text-xs font-medium text-slate-600">{title}</p>
           <div className="mt-2 flex items-baseline gap-1.5">
-            <span className="font-mono text-2xl font-bold tracking-tight text-white">
+            <span className="font-mono text-2xl font-bold tracking-tight text-slate-900">
               {formatNumber(animated, decimals)}
             </span>
             {unit && (
-              <span className="text-xs font-medium text-slate-400">{unit}</span>
+              <span className="text-xs font-medium text-slate-600">{unit}</span>
             )}
           </div>
         </div>

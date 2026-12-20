@@ -19,17 +19,17 @@ export const ModelPerformance: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Clear Demo Banner */}
-      <div className="terra-card flex flex-wrap items-center justify-between gap-3 border-amber-500/35 bg-amber-950/15 p-4">
+      <div className="terra-card flex flex-wrap items-center justify-between gap-3 border-amber-200 bg-amber-50 p-4">
         <div className="flex items-center gap-3">
-          <Info className="h-5 w-5 shrink-0 text-amber-400" />
+          <Info className="h-5 w-5 shrink-0 text-amber-700" />
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+            <div className="text-xs font-bold uppercase tracking-wider text-amber-800">
               Sample Evaluation Metrics (Demo Data)
             </div>
-            <p className="text-xs text-slate-300">{perf.notes}</p>
+            <p className="text-xs text-slate-700">{perf.notes}</p>
           </div>
         </div>
-        <span className="terra-pill border-amber-500/35 bg-amber-500/15 text-amber-200">
+        <span className="terra-pill border-amber-200 bg-amber-50 text-amber-800">
           {perf.primaryModelName}
         </span>
       </div>
@@ -37,19 +37,19 @@ export const ModelPerformance: React.FC = () => {
       {/* Top Metric Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {[
-          { label: 'Accuracy (Demo)', value: `${perf.accuracy}%`, color: 'text-emerald-400' },
-          { label: 'Precision (Demo)', value: `${perf.precision}%`, color: 'text-cyan-300' },
-          { label: 'Recall (Demo)', value: `${perf.recall}%`, color: 'text-emerald-300' },
-          { label: 'F1 Score (Demo)', value: `${perf.f1Score}%`, color: 'text-cyan-400' },
+          { label: 'Accuracy (Demo)', value: `${perf.accuracy}%`, color: 'text-emerald-700' },
+          { label: 'Precision (Demo)', value: `${perf.precision}%`, color: 'text-cyan-700' },
+          { label: 'Recall (Demo)', value: `${perf.recall}%`, color: 'text-emerald-700' },
+          { label: 'F1 Score (Demo)', value: `${perf.f1Score}%`, color: 'text-cyan-700' },
           {
             label: 'Prediction Confidence',
             value: `${perf.predictionConfidence}%`,
-            color: 'text-amber-300',
+            color: 'text-amber-800',
           },
         ].map((item) => (
           <div key={item.label} className="terra-card p-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-slate-400">{item.label}</span>
+              <span className="text-xs text-slate-600">{item.label}</span>
               <Sparkles className="h-3.5 w-3.5 text-slate-500" />
             </div>
             <div className={`mt-2 font-mono text-2xl font-bold ${item.color}`}>
@@ -66,12 +66,12 @@ export const ModelPerformance: React.FC = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="terra-card p-5 lg:col-span-7">
           <div className="mb-3 flex items-center gap-2">
-            <Cpu className="h-4 w-4 text-emerald-400" />
+            <Cpu className="h-4 w-4 text-emerald-700" />
             <div>
-              <h3 className="text-sm font-bold text-white">
+              <h3 className="text-sm font-bold text-slate-900">
                 Architecture Benchmark Comparison (Demo)
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 {perf.datasetReference}
               </p>
             </div>
@@ -80,14 +80,14 @@ export const ModelPerformance: React.FC = () => {
           <div className="h-80 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={perf.comparisons}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1a3048" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis
                   dataKey="shortName"
-                  tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                  tick={{ fill: '#475569', fontSize: 11 }}
                 />
                 <YAxis
                   domain={[70, 100]}
-                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                  tick={{ fill: '#64748b', fontSize: 11 }}
                   unit="%"
                 />
                 <Tooltip
@@ -132,10 +132,10 @@ export const ModelPerformance: React.FC = () => {
         {/* Confusion Matrix */}
         <div className="terra-card p-5 lg:col-span-5">
           <div className="mb-4">
-            <h3 className="text-sm font-bold text-white">
+            <h3 className="text-sm font-bold text-slate-900">
               Confusion Matrix — Hybrid 3D-CNN + ViT (Demo)
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               Rows: Actual Label • Columns: Predicted Label
             </p>
           </div>
@@ -150,7 +150,7 @@ export const ModelPerformance: React.FC = () => {
                   {perf.confusionMatrix.labels.map((lbl) => (
                     <th
                       key={lbl}
-                      className="p-1 text-[10px] font-semibold text-slate-300"
+                      className="p-1 text-[10px] font-semibold text-slate-700"
                     >
                       {lbl}
                     </th>
@@ -160,7 +160,7 @@ export const ModelPerformance: React.FC = () => {
               <tbody>
                 {perf.confusionMatrix.matrix.map((row, rIdx) => (
                   <tr key={perf.confusionMatrix.labels[rIdx]}>
-                    <td className="pr-2 text-left text-[11px] font-semibold text-slate-300">
+                    <td className="pr-2 text-left text-[11px] font-semibold text-slate-700">
                       {perf.confusionMatrix.labels[rIdx]}
                     </td>
                     {row.map((cell, cIdx) => {
@@ -170,7 +170,7 @@ export const ModelPerformance: React.FC = () => {
                         ? `rgba(16, 185, 129, ${0.22 + intensity * 0.65})`
                         : cell > 0
                           ? `rgba(245, 158, 11, ${0.12 + intensity * 0.5})`
-                          : 'rgba(15, 29, 47, 0.7)';
+                          : 'rgba(241, 245, 249, 0.95)';
 
                       return (
                         <td
@@ -178,8 +178,8 @@ export const ModelPerformance: React.FC = () => {
                           style={{ backgroundColor: bg }}
                           className={`rounded-lg border px-2 py-3 font-mono font-bold ${
                             isDiag
-                              ? 'border-emerald-500/50 text-white'
-                              : 'border-[#1d344e] text-slate-200'
+                              ? 'border-emerald-500/50 text-slate-900'
+                              : 'border-slate-200 text-slate-800'
                           }`}
                         >
                           {cell}

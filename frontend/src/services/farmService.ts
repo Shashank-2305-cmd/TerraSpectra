@@ -13,25 +13,14 @@ export async function fetchFarms(): Promise<ServiceResult<FarmRecord[]>> {
     return { data: DEMO_FARMS, source: 'demo-data' };
   }
 
-  try {
-    // Future endpoint when Member 3 exposes farm GIS collection
-    const response = await apiClient.get<FarmRecord[]>('/api/v1/farms');
-    if (Array.isArray(response.data) && response.data.length > 0) {
-      return { data: response.data, source: 'live-api' };
-    }
-    return {
-      data: DEMO_FARMS,
-      source: 'demo-data',
-      warning: 'Backend returned empty farm list; showing demo plots.',
-    };
-  } catch {
-    return {
-      data: DEMO_FARMS,
-      source: 'demo-data',
-      warning:
-        'Farm GIS endpoint (/api/v1/farms) is not yet available on FastAPI; displaying synthetic demo data.',
-    };
-  }
+  // The FastAPI farms endpoint is not implemented yet.
+  // Keep farm visualization on clearly identified synthetic data.
+  return {
+    data: DEMO_FARMS,
+    source: 'demo-data',
+    warning:
+      'Farm GIS endpoint is not yet available on FastAPI; displaying synthetic demo data.',
+  };
 }
 
 export async function fetchFarmBoundaries(): Promise<

@@ -329,16 +329,16 @@ export const FarmMap: React.FC<FarmMapProps> = ({
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/35 bg-emerald-500/15 text-emerald-400">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700">
             <MapPin className="h-4 w-4" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white">
+            <h3 className="text-sm font-bold text-slate-900">
               Interactive Hyperspectral GIS & Disease Heatmap
             </h3>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-slate-600">
               Mapbox GL + Deck.gl (GeoJson, Polygon, Scatterplot, Arc & Animated Heatmap Layers) •{' '}
-              <span className="text-amber-300">Demo Coordinates</span>
+              <span className="text-amber-800">Demo Coordinates</span>
             </p>
           </div>
         </div>
@@ -352,12 +352,12 @@ export const FarmMap: React.FC<FarmMapProps> = ({
                 setPopupFarm(null);
                 setViewState(INITIAL_VIEW_STATE);
               }}
-              className="rounded-lg border border-cyan-500/35 bg-cyan-500/10 px-2.5 py-1 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20"
+              className="rounded-lg border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-xs font-medium text-cyan-800 hover:bg-cyan-100"
             >
               Show All Plots
             </button>
           )}
-          <span className="terra-pill border-slate-700 bg-slate-900/80 text-slate-300">
+          <span className="terra-pill border-slate-200 bg-slate-50 text-slate-700">
             {mapboxToken ? 'Mapbox Token Active' : 'Open GIS Basemap (No Token Needed)'}
           </span>
         </div>
@@ -409,35 +409,35 @@ export const FarmMap: React.FC<FarmMapProps> = ({
                 closeOnClick={false}
                 offset={14}
               >
-                <div className="w-64 rounded-xl border border-[#1d344e] bg-[#07111e] p-3 text-slate-100 shadow-2xl">
+                <div className="w-64 rounded-xl border border-slate-200 bg-white p-3 text-slate-700 shadow-2xl">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-xs font-bold text-white">
+                      <div className="text-xs font-bold text-slate-900">
                         {popupFarm.name}
                       </div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-[10px] text-slate-600">
                         {popupFarm.cropType} • {popupFarm.totalAcreage} acres (Demo)
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => setPopupFarm(null)}
-                      className="rounded p-0.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+                      className="rounded p-0.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
                   </div>
 
                   <div className="mt-2 grid grid-cols-2 gap-1.5 text-[11px]">
-                    <div className="rounded-lg bg-[#0d1c2e] px-2 py-1">
-                      <span className="text-slate-400">Health: </span>
-                      <strong className="text-emerald-300">
+                    <div className="rounded-lg bg-slate-50 px-2 py-1">
+                      <span className="text-slate-600">Health: </span>
+                      <strong className="text-emerald-700">
                         {popupFarm.healthIndex}
                       </strong>
                     </div>
-                    <div className="rounded-lg bg-[#0d1c2e] px-2 py-1">
-                      <span className="text-slate-400">Risk: </span>
-                      <strong className="text-amber-300">
+                    <div className="rounded-lg bg-slate-50 px-2 py-1">
+                      <span className="text-slate-600">Risk: </span>
+                      <strong className="text-amber-800">
                         {popupFarm.diseaseProbability}%
                       </strong>
                     </div>
@@ -457,7 +457,7 @@ export const FarmMap: React.FC<FarmMapProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenPredictionPage(popupFarm.id)}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-300 hover:text-cyan-200"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-800 hover:text-cyan-900"
                       >
                         Inspect <ExternalLink className="h-3 w-3" />
                       </button>
@@ -496,20 +496,20 @@ export const FarmMap: React.FC<FarmMapProps> = ({
         {/* Hover Tooltip */}
         {hoverDetails && (
           <div
-            className="pointer-events-none absolute z-30 w-64 rounded-xl border border-cyan-500/40 bg-[#07111e]/95 p-2.5 text-xs shadow-2xl backdrop-blur-md"
+            className="pointer-events-none absolute z-30 w-64 rounded-xl border border-cyan-200 bg-white/95 p-2.5 text-xs text-slate-700 shadow-2xl backdrop-blur-md"
             style={{
               left: Math.min(hoverDetails.x + 14, 480),
               top: Math.max(12, hoverDetails.y - 12),
             }}
           >
-            <div className="font-semibold text-white">{hoverDetails.title}</div>
-            <div className="text-[11px] text-slate-400">
+            <div className="font-semibold text-slate-900">{hoverDetails.title}</div>
+            <div className="text-[11px] text-slate-600">
               {hoverDetails.subtitle}
             </div>
-            <div className="mt-1.5 border-t border-[#1d344e] pt-1.5 text-[11px] text-emerald-300">
+            <div className="mt-1.5 border-t border-slate-200 pt-1.5 text-[11px] text-emerald-700">
               {hoverDetails.metricA}
             </div>
-            <div className="text-[11px] text-amber-300">
+            <div className="text-[11px] text-amber-800">
               {hoverDetails.metricB}
             </div>
           </div>

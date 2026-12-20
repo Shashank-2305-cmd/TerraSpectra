@@ -105,14 +105,14 @@ export const Topbar: React.FC<TopbarProps> = ({
   );
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#1a3048] bg-[#07111e]/90 px-4 py-3 backdrop-blur-xl lg:px-6">
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-xl lg:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Left: Mobile toggle + Page Title */}
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onOpenMobileMenu}
-            className="rounded-xl border border-[#1d344e] bg-[#0d1c2e] p-2 text-slate-300 hover:border-emerald-500/40 hover:text-white lg:hidden"
+            className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-600 hover:border-emerald-500/40 hover:text-slate-900 lg:hidden"
             aria-label="Open navigation menu"
           >
             <Menu className="h-5 w-5" />
@@ -120,16 +120,16 @@ export const Topbar: React.FC<TopbarProps> = ({
 
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg font-bold tracking-tight text-white sm:text-xl">
+              <h1 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                 {pageMeta.title}
               </h1>
               <span
                 className={`terra-pill ${
                   demoMode
-                    ? 'border-amber-500/35 bg-amber-500/10 text-amber-300'
+                    ? 'border-amber-500/35 bg-amber-50 text-amber-700'
                     : backendReachable
-                      ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
-                      : 'border-cyan-500/35 bg-cyan-500/10 text-cyan-300'
+                      ? 'border-emerald-500/35 bg-emerald-50 text-emerald-700'
+                      : 'border-cyan-500/35 bg-cyan-50 text-cyan-700'
                 }`}
               >
                 {demoMode
@@ -139,7 +139,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                     : 'Fallback Demo Mode'}
               </span>
             </div>
-            <p className="hidden text-xs text-slate-400 sm:block">
+            <p className="hidden text-xs text-slate-500 sm:block">
               {pageMeta.subtitle}
             </p>
           </div>
@@ -149,48 +149,48 @@ export const Topbar: React.FC<TopbarProps> = ({
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Global Search */}
           <div className="relative hidden md:block">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search farm, crop, disease..."
-              className="w-52 rounded-xl border border-[#1d344e] bg-[#0b1726] py-1.5 pl-9 pr-3 text-xs text-slate-100 placeholder-slate-500 transition focus:border-emerald-500/60 focus:outline-none focus:ring-1 focus:ring-emerald-500/40 xl:w-60"
+              className="w-52 rounded-xl border border-slate-200 bg-white py-1.5 pl-9 pr-3 text-xs text-slate-800 placeholder-slate-400 transition focus:border-emerald-500/60 focus:outline-none focus:ring-1 focus:ring-emerald-500/40 xl:w-60"
             />
           </div>
 
           {/* Region / Farm Selector */}
-          <div className="flex items-center gap-1.5 rounded-xl border border-[#1d344e] bg-[#0b1726] px-2.5 py-1.5">
+          <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5">
             <Filter className="h-3.5 w-3.5 text-emerald-400" />
             <select
               aria-label="Filter by region"
               value={selectedRegion}
               onChange={(e) => onRegionChange(e.target.value)}
-              className="bg-transparent text-xs font-medium text-slate-200 focus:outline-none"
+              className="bg-transparent text-xs font-medium text-slate-700 focus:outline-none"
             >
-              <option value="all" className="bg-[#0b1726]">
+              <option value="all" className="bg-white">
                 All Regions
               </option>
               {regions.map((region) => (
-                <option key={region} value={region} className="bg-[#0b1726]">
+                <option key={region} value={region} className="bg-white">
                   {region}
                 </option>
               ))}
             </select>
           </div>
 
-          <div className="hidden items-center gap-1.5 rounded-xl border border-[#1d344e] bg-[#0b1726] px-2.5 py-1.5 sm:flex">
+          <div className="hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 sm:flex">
             <select
               aria-label="Select farm"
               value={selectedFarmId}
               onChange={(e) => onFarmSelect(e.target.value)}
-              className="max-w-[165px] truncate bg-transparent text-xs font-medium text-slate-200 focus:outline-none"
+              className="max-w-[165px] truncate bg-transparent text-xs font-medium text-slate-700 focus:outline-none"
             >
-              <option value="all" className="bg-[#0b1726]">
+              <option value="all" className="bg-white">
                 All Demo Plots ({farms.length})
               </option>
               {farms.map((farm) => (
-                <option key={farm.id} value={farm.id} className="bg-[#0b1726]">
+                <option key={farm.id} value={farm.id} className="bg-white">
                   {farm.name}
                 </option>
               ))}
@@ -198,21 +198,21 @@ export const Topbar: React.FC<TopbarProps> = ({
           </div>
 
           {/* Date Range */}
-          <div className="hidden items-center gap-1.5 rounded-xl border border-[#1d344e] bg-[#0b1726] px-2.5 py-1.5 xl:flex">
+          <div className="hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 xl:flex">
             <Calendar className="h-3.5 w-3.5 text-cyan-400" />
             <select
               aria-label="Select date range"
               value={dateRange}
               onChange={(e) => onDateRangeChange(e.target.value)}
-              className="bg-transparent text-xs font-medium text-slate-200 focus:outline-none"
+              className="bg-transparent text-xs font-medium text-slate-700 focus:outline-none"
             >
-              <option value="7d" className="bg-[#0b1726]">
+              <option value="7d" className="bg-white">
                 Last 7 Days
               </option>
-              <option value="30d" className="bg-[#0b1726]">
+              <option value="30d" className="bg-white">
                 Last 30 Days
               </option>
-              <option value="season" className="bg-[#0b1726]">
+              <option value="season" className="bg-white">
                 Full Season (8 Wks)
               </option>
             </select>
@@ -225,8 +225,8 @@ export const Topbar: React.FC<TopbarProps> = ({
             title="Toggle automatic telemetry refresh"
             className={`hidden items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-medium transition sm:flex ${
               autoRefresh
-                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                : 'border-[#1d344e] bg-[#0b1726] text-slate-400 hover:text-slate-200'
+                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-700'
+                : 'border-slate-200 bg-white text-slate-500 hover:text-slate-700'
             }`}
           >
             <Radio
@@ -243,7 +243,7 @@ export const Topbar: React.FC<TopbarProps> = ({
           </button>
 
           {/* Live Clock */}
-          <div className="hidden items-center gap-1.5 rounded-xl border border-[#1d344e] bg-[#0b1726] px-2.5 py-1.5 font-mono text-[11px] text-cyan-300 2xl:flex">
+          <div className="hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-[11px] text-cyan-700 2xl:flex">
             <Clock className="h-3.5 w-3.5 text-cyan-400" />
             <span>{formatLiveTimestamp(now)}</span>
           </div>
@@ -253,7 +253,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             <button
               type="button"
               onClick={() => setShowNotifications((p) => !p)}
-              className="relative rounded-xl border border-[#1d344e] bg-[#0b1726] p-2 text-slate-300 transition hover:border-emerald-500/40 hover:text-white"
+              className="relative rounded-xl border border-slate-200 bg-white p-2 text-slate-600 transition hover:border-emerald-500/40 hover:text-slate-900"
               aria-label="View alerts"
             >
               <Bell className="h-4 w-4" />
@@ -265,15 +265,15 @@ export const Topbar: React.FC<TopbarProps> = ({
             </button>
 
             {showNotifications && (
-              <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-[#1d344e] bg-[#0b1726] p-3 shadow-2xl shadow-black/60">
-                <div className="mb-2 flex items-center justify-between border-b border-[#1a3048] pb-2">
-                  <span className="text-xs font-semibold text-white">
+              <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl shadow-black/60">
+                <div className="mb-2 flex items-center justify-between border-b border-slate-200 pb-2">
+                  <span className="text-xs font-semibold text-slate-900">
                     Spectral Risk Alerts (Demo)
                   </span>
                   <button
                     type="button"
                     onClick={() => setShowNotifications(false)}
-                    className="text-[11px] text-slate-400 hover:text-white"
+                    className="text-[11px] text-slate-500 hover:text-slate-900"
                   >
                     Close
                   </button>
@@ -288,10 +288,10 @@ export const Topbar: React.FC<TopbarProps> = ({
                         onNavigate('prediction');
                         setShowNotifications(false);
                       }}
-                      className="w-full rounded-xl border border-[#1a3048] bg-[#0f1e30] p-2.5 text-left transition hover:border-amber-500/40"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-left transition hover:border-amber-500/40"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                        <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
                           <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
                           {farm.name}
                         </span>
@@ -303,7 +303,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                           {farm.riskLevel.toUpperCase()}
                         </span>
                       </div>
-                      <p className="mt-1 text-[11px] text-slate-400">
+                      <p className="mt-1 text-[11px] text-slate-500">
                         {farm.predictedDisease} • {farm.diseaseProbability}% risk
                       </p>
                     </button>
@@ -317,14 +317,14 @@ export const Topbar: React.FC<TopbarProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('settings')}
-            className="flex items-center gap-2 rounded-xl border border-[#1d344e] bg-[#0b1726] px-2.5 py-1.5 text-left transition hover:border-cyan-500/40"
+            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-left transition hover:border-cyan-500/40"
           >
             <UserCircle2 className="h-5 w-5 text-emerald-400" />
             <div className="hidden text-xs lg:block">
-              <div className="font-semibold leading-none text-slate-100">
+              <div className="font-semibold leading-none text-slate-800">
                 GIS Engineer
               </div>
-              <div className="mt-0.5 text-[10px] leading-none text-slate-400">
+              <div className="mt-0.5 text-[10px] leading-none text-slate-500">
                 Member 4
               </div>
             </div>
@@ -335,16 +335,16 @@ export const Topbar: React.FC<TopbarProps> = ({
       {/* Mobile Search Row */}
       <div className="mt-2.5 flex items-center gap-2 md:hidden">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search farm, crop, disease..."
-            className="w-full rounded-xl border border-[#1d344e] bg-[#0b1726] py-1.5 pl-8 pr-3 text-xs text-slate-100 placeholder-slate-500 focus:border-emerald-500/60 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-800 placeholder-slate-400 focus:border-emerald-500/60 focus:outline-none"
           />
         </div>
-        <div className="flex items-center gap-1 rounded-xl border border-[#1d344e] bg-[#0b1726] px-2 py-1.5 font-mono text-[10px] text-cyan-300">
+        <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-1.5 font-mono text-[10px] text-cyan-700">
           <Clock className="h-3 w-3" />
           <span>{now.toLocaleTimeString([], { hour12: false })}</span>
         </div>

@@ -77,18 +77,18 @@ export const DiseaseHeatmapControls: React.FC<HeatmapControlBarProps> = ({
     SIMULATION_TIME_LABELS[frameIndex % SIMULATION_TIME_LABELS.length];
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1d344e] bg-[#08121f]/95 px-3.5 py-2.5 backdrop-blur-md">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 backdrop-blur-md">
       <div className="flex items-center gap-2.5">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
           <Radio
-            className={`h-3 w-3 ${isPlaying ? 'animate-pulse text-emerald-400' : ''}`}
+            className={`h-3 w-3 ${isPlaying ? 'animate-pulse text-emerald-700' : ''}`}
           />
           {isPlaying ? 'Live Simulation' : 'Simulation Paused'}
         </span>
 
-        <div className="text-xs text-slate-300">
+        <div className="text-xs text-slate-700">
           <span className="text-slate-500">Sim Time: </span>
-          <span className="font-mono font-medium text-cyan-300">{label}</span>
+          <span className="font-mono font-medium text-cyan-800">{label}</span>
         </div>
       </div>
 
@@ -96,7 +96,7 @@ export const DiseaseHeatmapControls: React.FC<HeatmapControlBarProps> = ({
         <button
           type="button"
           onClick={onTogglePlay}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-500/25"
         >
           {isPlaying ? (
             <>
@@ -111,7 +111,7 @@ export const DiseaseHeatmapControls: React.FC<HeatmapControlBarProps> = ({
           )}
         </button>
 
-        <div className="flex items-center rounded-lg border border-[#1d344e] bg-[#0b1726] p-0.5">
+        <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5">
           {[0.5, 1, 2].map((s) => (
             <button
               key={s}
@@ -119,8 +119,8 @@ export const DiseaseHeatmapControls: React.FC<HeatmapControlBarProps> = ({
               onClick={() => onChangeSpeed(s)}
               className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-medium transition ${
                 speed === s
-                  ? 'bg-cyan-500/25 text-cyan-300'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-cyan-500/25 text-cyan-800'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {s}x
@@ -131,7 +131,7 @@ export const DiseaseHeatmapControls: React.FC<HeatmapControlBarProps> = ({
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1 rounded-lg border border-[#1d344e] bg-[#0b1726] px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-cyan-500/40 hover:text-white"
+          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:border-cyan-300 hover:text-slate-900"
           title="Reset simulation to baseline"
         >
           <RotateCcw className="h-3.5 w-3.5" />

@@ -6,9 +6,13 @@
   html,
   body,
   #root {
-    height: 100%;
-    background-color: #060d17;
-    color: #e2e8f0;
+    min-height: 100%;
+    background-color: #F1F5F9;
+    color: #1E293B;
+  }
+
+  body {
+    color-scheme: light;
   }
 
   ::-webkit-scrollbar {
@@ -16,19 +20,19 @@
     height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #08111e;
+    background: #E2E8F0;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e354f;
+    background: #94A3B8;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2b4b6e;
+    background: #64748B;
   }
 }
 
 .terra-card {
-  @apply rounded-2xl border border-[#1d344e]/80 bg-gradient-to-br from-[#0f1e30]/95 to-[#0a1523]/95 shadow-lg shadow-black/30 backdrop-blur-sm;
+  @apply rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/70;
 }
 
 .terra-pill {

@@ -27,7 +27,6 @@ interface DashboardPageProps {
   lastUpdated: string;
   onManualRefresh: () => void;
   backendHealth: BackendHealthStatus;
-  telemetryTick: number;
   dateRange: string;
 }
 
@@ -45,7 +44,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   lastUpdated,
   onManualRefresh,
   backendHealth,
-  telemetryTick,
   dateRange,
 }) => {
   const healthDist = computeCropHealthDistribution(farms);
@@ -72,7 +70,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
       <ExecutiveDashboard
         farms={farms}
-        telemetryTick={telemetryTick}
         dateRange={dateRange}
       />
 
@@ -99,15 +96,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <div className="terra-card p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ShieldAlert className="h-4 w-4 text-amber-400" />
-                <h3 className="text-sm font-bold text-white">
+                <ShieldAlert className="h-4 w-4 text-amber-700" />
+                <h3 className="text-sm font-bold text-slate-900">
                   Plot Risk Watchlist (Demo)
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('prediction')}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-300 hover:text-cyan-200"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-800 hover:text-cyan-900"
               >
                 Full Report <ArrowRight className="h-3.5 w-3.5" />
               </button>
@@ -122,11 +119,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   className={`w-full rounded-xl border p-2.5 text-left transition ${
                     selectedFarmId === farm.id
                       ? 'border-emerald-500/50 bg-emerald-500/10'
-                      : 'border-[#1d344e] bg-[#08121f] hover:border-cyan-500/40'
+                      : 'border-slate-200 bg-white hover:border-cyan-300'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-xs font-semibold text-white">
+                    <span className="truncate text-xs font-semibold text-slate-900">
                       {farm.name}
                     </span>
                     <span
@@ -137,9 +134,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       {getRiskLabel(farm.riskLevel)}
                     </span>
                   </div>
-                  <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="mt-1 flex items-center justify-between text-[11px] text-slate-600">
                     <span>{farm.cropType}</span>
-                    <span className="font-mono text-amber-300">
+                    <span className="font-mono text-amber-700">
                       {farm.diseaseProbability}% risk • {farm.totalAcreage} ac
                     </span>
                   </div>
