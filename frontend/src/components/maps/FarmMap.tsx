@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import DeckGL from '@deck.gl/react';
 import type { PickingInfo } from '@deck.gl/core';
-import Map, { NavigationControl, Popup } from 'react-map-gl';
-import type { StyleSpecification } from 'mapbox-gl';
-import 'mapbox-gl/dist/mapbox-gl.css';
+import Map, { NavigationControl, Popup } from 'react-map-gl/maplibre';
+import type { StyleSpecification } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import { ExternalLink, MapPin, ShieldAlert, X } from 'lucide-react';
 import {
   CropFieldZone,
@@ -394,7 +394,7 @@ export const FarmMap: React.FC<FarmMapProps> = ({
           getCursor={({ isHovering }) => (isHovering ? 'pointer' : 'grab')}
         >
           <Map
-            mapboxAccessToken={mapboxToken || 'pk.terraspectra.openstyle.fallback'}
+          mapboxAccessToken={mapboxToken || undefined}
             mapStyle={mapStyleProp as unknown as string}
             reuseMaps
           >
